@@ -49,25 +49,36 @@ function collectionIndex() {
 function gallery(slug) {
   const collection = collections[slug];
   activeCollection = collection;
-  const placeholder = slug === "antarctica";
   return `<section class="section shell">
     <div class="page-heading">
       <a class="breadcrumb" href="#/prints">← All collections</a>
       <h1>${collection.title}</h1>
-      ${placeholder ? '<p>The Antarctica print collection is forthcoming. These expedition photographs are a temporary preview.</p>' : ''}
     </div>
-    <div class="photo-grid${placeholder ? " preview-grid" : ""}" data-gallery="${slug}">
-      ${collection.images.map(({ path, width, height }, index) => {
+    <div class="photo-grid" data-gallery="${slug}">
+      ${collection.images.map((image, index) => {
         const label = photoLabel(collection, index);
-        const thumbnail = placeholder ? path : path.replace("/", "/thumb-");
-        return `<button class="photo" type="button" data-photo="${index}" aria-label="Enlarge ${label}"><img src="${imagePath(thumbnail)}" alt="${label}" width="${width}" height="${height}" loading="${index < 3 ? "eager" : "lazy"}" decoding="async"></button>`;
+        return `<button class="photo" type="button" data-photo="${index}" aria-label="Enlarge ${label}">${galleryThumbnail(image, collection.thumbnailWidths, label, index)}</button>`;
       }).join("")}
     </div>
     <div class="gallery-footer">
-      ${placeholder ? "" : `<a class="button button-outline" href="#/contact?collection=${slug}">Inquire about a print <span aria-hidden="true">↗</span></a>`}
+      ${slug === "antarctica" ? "" : `<a class="button button-outline" href="#/contact?collection=${slug}">Inquire about a print <span aria-hidden="true">↗</span></a>`}
       <a class="text-link" href="#/prints">All collections <span aria-hidden="true">↗</span></a>
     </div>
   </section>`;
+}
+
+function galleryThumbnail({ path, width, height }, thumbnailWidths, label, index) {
+  const thumbnail = imagePath(path.replace("/", "/thumb-"));
+  const attributes = `alt="${label}" width="${width}" height="${height}" loading="${index < 3 ? "eager" : "lazy"}" decoding="async"`;
+  if (!thumbnailWidths) return `<img src="${thumbnail}" ${attributes}>`;
+
+  const base = thumbnail.slice(0, thumbnail.lastIndexOf("."));
+  const sizes = "(max-width: 560px) 90vw, (max-width: 1540px) 45vw, 682px";
+  const srcset = (format) => thumbnailWidths.map((size) => `${base}-${size}.${format} ${size}w`).join(", ");
+  return `<picture>
+    <source type="image/avif" srcset="${srcset("avif")}" sizes="${sizes}">
+    <img src="${base}-${thumbnailWidths[0]}.webp" srcset="${srcset("webp")}" sizes="${sizes}" ${attributes}>
+  </picture>`;
 }
 
 function observeMasonry(grid, images) {
@@ -118,12 +129,12 @@ function observeMasonry(grid, images) {
 
 function initializeHero(hero) {
   const existingLinks = new Set(Array.from(hero.querySelectorAll(".hero-slide"), (slide) => slide.getAttribute("href")));
-  const collectionSlides = Object.entries(collections).map(([slug, { title, cover, coverAlt }]) => {
+  const collectionSlides = Object.entries(collections).map(([slug, { title, cover, coverAlt, heroImage }]) => {
     const href = "#/prints/" + slug;
     if (existingLinks.has(href)) return "";
 
     return `<a class="hero-slide hero-slide-collection" href="${href}" aria-labelledby="hero-title-${slug} hero-action-${slug}" inert>
-      <img class="hero-image" src="${imagePath(cover)}" alt="${coverAlt}" fetchpriority="low">
+      <img class="hero-image" src="${imagePath(cover)}" alt="${coverAlt}" fetchpriority="low"${heroImage ? ` srcset="${imagePath(cover)} ${heroImage.coverWidth}w, ${imagePath(heroImage.path)} ${heroImage.width}w" sizes="100vw"` : ""}>
       <div class="hero-inner">
         <p class="eyebrow">Fine art photography</p>
         <h1 id="hero-title-${slug}">${title}</h1>
@@ -169,7 +180,7 @@ function behindTheImage() {
       <div class="story-text">
         <h2>Antarctica</h2>
         <p>Trenton has traveled to Antarctica on multiple expeditions with environmental advocates Robert and Barney Swan. His work with the 2041 Foundation brings photography, filmmaking, and environmental stewardship together.</p>
-        <a class="text-link" href="#/prints/antarctica">View the Antarctica preview <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="#/prints/antarctica">View the Antarctica gallery <span aria-hidden="true">↗</span></a>
       </div>
     </article>
     <article class="story">
@@ -199,12 +210,15 @@ function about() {
     </header>
 
     <div class="shell section about-chapters">
-      <section class="about-chapter" aria-labelledby="about-roots">
-        <h2 id="about-roots">Rooted in place</h2>
+      <section class="about-chapter about-chapter-with-photo" aria-labelledby="about-roots">
         <div class="about-prose">
+          <h2 id="about-roots">Rooted in place</h2>
           <p>Trenton grew up between the Sierra Nevada mountains of Northern California and the suburbs of Washington, D.C. He developed an early appreciation for nature and community involvement. Both still guide what he photographs and the organizations he works with.</p>
           <p>His photography brings that curiosity to places near and far. A camera gives him a reason to stay with a scene long enough to see what’s changing and to share details someone else might have passed by.</p>
         </div>
+        <figure class="about-field-photo">
+          <img src="${imagePath("antarctica-expedition.jpg")}" alt="Trenton Branson standing with his camera above the snowy Antarctic coast" width="2000" height="1333" loading="lazy" decoding="async">
+        </figure>
       </section>
       <section class="about-chapter" aria-labelledby="about-widabi">
         <h2 id="about-widabi">Building WiDABi</h2>
@@ -217,16 +231,15 @@ function about() {
 
     <section class="about-field" aria-labelledby="about-field-title">
       <div class="shell section about-field-inner">
-        <figure class="about-field-photo">
-          <img src="${imagePath("grubb-hut.jpg")}" alt="Trenton Branson beneath a snow-covered ridge in the backcountry" loading="lazy" decoding="async" width="933" height="1400">
-          <figcaption>Grubb Hut backcountry, 2025</figcaption>
-        </figure>
         <div class="about-prose">
           <h2 id="about-field-title">In the field</h2>
           <p class="about-lead">A camera is rarely far away when Trenton is outdoors, whether he’s kayaking, mountain biking, splitboarding, or exploring somewhere new.</p>
           <p>His work with the Gesundheit Institute and the 2041 Foundation has taken him around the world, contributing photography, filmmaking, web management, and technical expertise. He has traveled to Antarctica on multiple expeditions with environmental advocates Robert and Barney Swan.</p>
           <a class="text-link" href="#/prints/antarctica">Explore the Antarctica gallery <span aria-hidden="true">↗</span></a>
         </div>
+        <figure class="about-field-photo">
+          <img src="${imagePath("antarctica-iceberg.jpg")}" alt="Trenton Branson holding a telephoto camera in an inflatable boat beside an iceberg in falling snow" width="1600" height="1200" loading="lazy" decoding="async">
+        </figure>
       </div>
     </section>
 
@@ -454,10 +467,10 @@ function render({ moveFocus = false } = {}) {
 }
 
 function photoLabel(collection, index) {
-  const { images, title, cover, coverAlt, imageAlts } = collection;
-  const { path } = images[index];
+  const { images, title, cover, coverAlt } = collection;
+  const { path, alt } = images[index];
   if (path === cover) return coverAlt;
-  return imageAlts?.[path] || `${title} photograph ${index + 1}`;
+  return alt || `${title} photograph ${index + 1}`;
 }
 
 function showPhoto(index) {

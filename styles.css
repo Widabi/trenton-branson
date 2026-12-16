@@ -470,9 +470,10 @@ body:has(.photo-grid[data-gallery="film-school"]) { --photo-frame-color: #000; }
 }
 .photo-grid.masonry .photo { position: absolute; }
 .photo { display: block; width: 100%; border: 0; padding: 0; box-shadow: 0 0 0 1px var(--photo-frame-color); cursor: zoom-in; }
+.photo picture { display: block; }
 .photo img { width: 100%; height: auto; }
 .photo:hover img { opacity: .88; }
-.preview-grid { --masonry-columns: 2; }
+.photo-grid[data-gallery="antarctica"] { --masonry-columns: 2; }
 .gallery-footer { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-top: 36px; }
 .story-image { width: 100%; height: auto; max-height: 72vh; object-fit: cover; object-position: 50% 42%; }
 .story-text { margin: 28px 0 0; }
@@ -483,18 +484,20 @@ body:has(.photo-grid[data-gallery="film-school"]) { --photo-frame-color: #000; }
 }
 .about-masthead-inner {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  grid-template-areas: "portrait intro";
   align-items: center;
   gap: clamp(28px, 6vw, 94px);
   padding-block: clamp(42px, 6.6vw, 100px);
 }
+.about-intro { grid-area: intro; }
 .about-intro h1 { font-size: clamp(3.9rem, 9vw, 8.8rem); line-height: .96; }
 .about-intro h1 span { display: block; color: var(--gold-hover); }
 .about-intro p { max-width: 42ch; margin-top: 14px; color: #dee7df; }
 .about-intro .about-role { max-width: 32ch; margin-top: clamp(20px, 3vw, 38px); color: #fff; font-size: clamp(1.1rem, 2.1vw, 1.65rem); }
 .about-portrait {
+  grid-area: portrait;
   width: min(100%, 29rem);
-  justify-self: end;
   border: 1px solid rgb(214 178 117 / .52);
   background: var(--black);
   overflow: hidden;
@@ -509,6 +512,8 @@ body:has(.photo-grid[data-gallery="film-school"]) { --photo-frame-color: #000; }
   gap: clamp(22px, 7vw, 104px);
 }
 .about-chapters .about-chapter { padding-top: clamp(20px, 3vw, 35px); border-top: 1px solid var(--line); }
+.about-chapter-with-photo { align-items: center; }
+.about-chapter-with-photo .about-prose h2 { margin-bottom: 17px; }
 .about-chapter h2, .about-field h2 { max-width: 14ch; color: var(--forest-dark); font-size: clamp(2.35rem, 4.7vw, 4.6rem); }
 .about-prose { max-width: 61ch; }
 .about-prose p { color: var(--muted); line-height: 1.75; }
@@ -517,10 +522,15 @@ body:has(.photo-grid[data-gallery="film-school"]) { --photo-frame-color: #000; }
 .about-prose .text-link { margin-top: 18px; }
 
 .about-field { background: #f7f4ec; }
-.about-field-inner { align-items: center; }
-.about-field-photo { width: min(100%, 27rem); }
+.about-field-inner {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  grid-template-areas: "photo prose";
+  align-items: center;
+}
+.about-field-inner .about-prose { grid-area: prose; }
+.about-field-inner .about-field-photo { grid-area: photo; }
+.about-field-photo { width: 100%; }
 .about-field-photo img { width: 100%; height: auto; box-shadow: 0 0 0 1px #cec5b2; }
-.about-field-photo figcaption { margin-top: 10px; color: var(--muted); font-size: .8rem; }
 .about-prose .about-recognition { margin-top: 25px; padding-left: 17px; border-left: 2px solid var(--gold); }
 .about-recognition strong { display: block; color: var(--gold-ink); }
 
@@ -752,7 +762,8 @@ body:has(:is(.lightbox, .newsletter-dialog)[open]) { overflow: hidden; }
 
 @media (max-width: 720px) {
   .about-masthead-inner, .about-chapter, .about-field-inner, .about-next-panel { grid-template-columns: 1fr; }
-  .about-portrait { justify-self: start; }
+  .about-masthead-inner { grid-template-areas: "intro" "portrait"; }
+  .about-field-inner { grid-template-areas: "prose" "photo"; }
   .about-chapter h2, .about-field h2 { max-width: none; }
 }
 
@@ -764,7 +775,7 @@ body:has(:is(.lightbox, .newsletter-dialog)[open]) { overflow: hidden; }
   .hero-slide::after { background: linear-gradient(0deg, rgb(0 0 0 / .74), transparent 72%); }
   .home-about::after { background: linear-gradient(90deg, rgb(8 17 24 / .86), rgb(8 17 24 / .66)); }
   .collection-grid { grid-template-columns: 1fr; }
-  .preview-grid { --masonry-columns: 1; }
+  .photo-grid[data-gallery="antarctica"] { --masonry-columns: 1; }
   .photo-grid[data-gallery="baja-sur"] { --masonry-columns: 1; row-gap: clamp(22px, 6vw, 34px); }
   .photo-grid[data-gallery="baja-sur"] .photo {
     border: var(--lightbox-frame-width) solid var(--photo-frame-color);
