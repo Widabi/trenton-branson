@@ -36,7 +36,7 @@ function collectionCards(slugs) {
     const { title, cover, coverAlt } = collections[slug];
     return `<a class="collection-card" href="#/prints/${slug}">
       <div class="card-image"><img src="${imagePath(cover)}" alt="${coverAlt}" loading="lazy"></div>
-      <span class="card-caption"><span>${title}</span><span class="arrow" aria-hidden="true">↗</span></span>
+      <span class="card-caption"><span>${title}</span><span class="arrow arrow-up-right" aria-hidden="true"></span></span>
     </a>`;
   }).join("");
 }
@@ -79,9 +79,9 @@ function gallery(slug, sourceCollection = collections[slug]) {
     </div>
     <div class="gallery-footer">
       ${isCollection ? '<p class="gallery-copyright">All photographs &copy; Trenton Branson. For image use and licensing, <a href="#/contact">contact Trent</a>.</p>' : ""}
-      ${collection.offerPrints === false ? "" : `<a class="button button-outline" href="#/contact?collection=${slug}">Inquire about a print <span aria-hidden="true">↗</span></a>`}
-      ${slug === "film-school" ? `<a class="text-link" href="#/award-winning-images">Award Winning Images <span aria-hidden="true">↗</span></a>` : ""}
-      <a class="text-link" href="${parentHref}">${parentLabel} <span aria-hidden="true">↗</span></a>
+      ${collection.offerPrints === false ? "" : `<a class="button button-outline" href="#/contact?collection=${slug}">Inquire about a print <span class="arrow-up-right" aria-hidden="true"></span></a>`}
+      ${slug === "film-school" ? `<a class="text-link" href="#/award-winning-images">Award Winning Images <span class="arrow-up-right" aria-hidden="true"></span></a>` : ""}
+      <a class="text-link" href="${parentHref}">${parentLabel} <span class="arrow-up-right" aria-hidden="true"></span></a>
     </div>
   </section>`;
 }
@@ -208,8 +208,8 @@ function behindTheImage() {
         <h2>Antarctica</h2>
         <p>Trenton has traveled to Antarctica on multiple expeditions with environmental advocates <a href="#/${passingTheTorchRoute}">Robert and Barney Swan</a>. His work with the 2041 Foundation brings photography, filmmaking, and environmental stewardship together.</p>
         <div class="story-links">
-          <a class="text-link" href="#/${passingTheTorchRoute}">Passing the Torch <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="#/prints/antarctica">View the Antarctica gallery <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#/${passingTheTorchRoute}">Passing the Torch <span class="arrow-up-right" aria-hidden="true"></span></a>
+          <a class="text-link" href="#/prints/antarctica">View the Antarctica gallery <span class="arrow-up-right" aria-hidden="true"></span></a>
         </div>
       </div>
     </article>
@@ -218,7 +218,7 @@ function behindTheImage() {
       <div class="story-text">
         <h2>Earth Reverence</h2>
         <p>A photographic essay about finding beauty in the places we already know.</p>
-        <a class="text-link" href="#/earth-reverence">Explore Earth Reverence <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="#/earth-reverence">Explore Earth Reverence <span class="arrow-up-right" aria-hidden="true"></span></a>
       </div>
     </article>
   </section>`;
@@ -249,8 +249,8 @@ function about() {
         <p>Working alongside visionary nonprofits such as the Gesundheit Institute and the 2041 Foundation, he has contributed filmmaking, photography, and technical leadership in some of the world’s most challenging environments—including multiple expeditions to Antarctica with environmental advocates <a href="#/${passingTheTorchRoute}">Robert and Barney Swan</a>.</p>
         <p>His eye for compelling, resonant imagery has also earned national acclaim, highlighted by a first-place finish in the Congressional Art Competition and an exhibition featuring his work inside the U.S. Capitol.</p>
         <div class="about-prose-links">
-          <a class="text-link" href="#/award-winning-images">Award Winning Images <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="#/prints/antarctica">Explore the Antarctica gallery <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#/award-winning-images">Award Winning Images <span class="arrow-up-right" aria-hidden="true"></span></a>
+          <a class="text-link" href="#/prints/antarctica">Explore the Antarctica gallery <span class="arrow-up-right" aria-hidden="true"></span></a>
         </div>
       </div>
       <figure class="about-field-photo">
@@ -289,7 +289,7 @@ function about() {
           <h2 id="about-next-title">Earth Reverence</h2>
         </div>
         <div class="about-next-links">
-          <a class="button" href="#/earth-reverence">Read Earth Reverence <span aria-hidden="true">↗</span></a>
+          <a class="button" href="#/earth-reverence">Read Earth Reverence <span class="arrow-up-right" aria-hidden="true"></span></a>
         </div>
       </div>
     </section>
@@ -317,7 +317,7 @@ function store() {
     <div class="page-heading">
       <h1>Store</h1>
       <p>Browse the limited edition collections and get in touch about available prints.</p>
-      <a class="text-link" href="${site.shopUrl || "#/contact?print=1"}">${site.shopUrl ? "Visit the shop" : "Ask about print availability"} <span aria-hidden="true">↗</span></a>
+      <a class="text-link" href="${site.shopUrl || "#/contact?print=1"}">${site.shopUrl ? "Visit the shop" : "Ask about print availability"} <span class="arrow-up-right" aria-hidden="true"></span></a>
     </div>
     <div class="collection-grid">${collectionCards(Object.keys(collections).filter((slug) => slug !== "antarctica"))}</div>
   </section>`;
@@ -559,7 +559,7 @@ function render({ moveFocus = false } = {}) {
     cleanUpPage = initialize?.(main, params);
   } else {
     title = "Page not found";
-    main.innerHTML = '<section class="section shell"><div class="page-heading"><h1>Page not found</h1><a class="text-link" href="#/">Return home <span aria-hidden="true">↗</span></a></div></section>';
+    main.innerHTML = '<section class="section shell"><div class="page-heading"><h1>Page not found</h1><a class="text-link" href="#/">Return home <span class="arrow-up-right" aria-hidden="true"></span></a></div></section>';
   }
 
   for (const link of document.querySelectorAll("a[href]")) {

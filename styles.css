@@ -203,6 +203,17 @@ main:focus { outline: none; }
 :is(.hero, .home-about) .button-outline:hover { background: #fff; color: var(--black); border-color: #fff; }
 .text-link { display: inline-flex; width: fit-content; gap: .7em; align-items: center; padding-bottom: 4px; border-bottom: 1px solid var(--gold-ink); font-size: .83rem; text-decoration: none; }
 .text-link:hover { border-color: currentColor; }
+.arrow-up-right {
+  --arrow-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 9.5l7-7m-5.5 0h5.5V8' fill='none' stroke='black' stroke-width='1.15'/%3E%3C/svg%3E");
+  display: inline-block;
+  flex: none;
+  width: .9em;
+  height: .9em;
+  vertical-align: -.05em;
+  background: currentColor;
+  -webkit-mask: var(--arrow-shape) center / contain no-repeat;
+  mask: var(--arrow-shape) center / contain no-repeat;
+}
 .button-gold { border: 1px solid var(--gold); background: var(--gold); color: var(--black); }
 .button-gold:hover { border-color: var(--gold-hover); background: var(--gold-hover); }
 

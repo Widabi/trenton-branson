@@ -84,7 +84,7 @@ function earthReverence() {
       <div class="earth-observation-copy">
         <h3>${heading}</h3>
         <p>${copy}</p>
-        <a class="text-link" href="#/prints/${slug}">View ${title} <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="#/prints/${slug}">View ${title} <span class="arrow-up-right" aria-hidden="true"></span></a>
       </div>
     </section>`;
   }).join("");
