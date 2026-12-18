@@ -1,3 +1,9 @@
+.earth-page { --earth-frame-offset: 10px; }
+.earth-begin-visual img, .earth-voice > img, .earth-closing-photo {
+  outline: 1px solid var(--photo-frame-color);
+  outline-offset: var(--earth-frame-offset);
+}
+
 .earth-hero, .earth-gallery {
   --focus-ring: var(--gold-hover);
   --gold-ink: var(--gold-hover);
@@ -15,6 +21,13 @@
 }
 .earth-hero > img, .earth-hero::after { position: absolute; inset: 0; width: 100%; height: 100%; }
 .earth-hero > img { z-index: -2; object-fit: cover; object-position: center 48%; }
+.earth-hero::before {
+  position: absolute;
+  inset: var(--earth-frame-offset);
+  border: 1px solid var(--gold-hover);
+  pointer-events: none;
+  content: "";
+}
 .earth-hero::after {
   content: "";
   z-index: -1;

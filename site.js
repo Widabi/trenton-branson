@@ -58,6 +58,7 @@ function shufflePhotos(images) {
 }
 
 function gallery(slug, sourceCollection = collections[slug]) {
+  const isCollection = Object.hasOwn(collections, slug);
   const visibleImages = sourceCollection.images.filter(({ tags }) => !tags?.includes("removed"));
   const collection = {
     ...sourceCollection,
@@ -73,11 +74,11 @@ function gallery(slug, sourceCollection = collections[slug]) {
       ${collection.description ? `<p>${collection.description}</p>` : ""}
     </div>
     ${collection.story?.(collection) ?? ""}
-    <div class="photo-grid" data-gallery="${slug}">
+    <div class="photo-grid${isCollection ? " collection-photo-grid" : ""}" data-gallery="${slug}">
       ${collection.images.slice(storyPhotoCount).map((_, index) => galleryPhoto(collection, storyPhotoCount + index)).join("")}
     </div>
     <div class="gallery-footer">
-      ${Object.hasOwn(collections, slug) ? '<p class="gallery-copyright">All photographs &copy; Trenton Branson. For image use and licensing, <a href="#/contact">contact Trent</a>.</p>' : ""}
+      ${isCollection ? '<p class="gallery-copyright">All photographs &copy; Trenton Branson. For image use and licensing, <a href="#/contact">contact Trent</a>.</p>' : ""}
       ${collection.offerPrints === false ? "" : `<a class="button button-outline" href="#/contact?collection=${slug}">Inquire about a print <span aria-hidden="true">↗</span></a>`}
       ${slug === "film-school" ? `<a class="text-link" href="#/award-winning-images">Award Winning Images <span aria-hidden="true">↗</span></a>` : ""}
       <a class="text-link" href="${parentHref}">${parentLabel} <span aria-hidden="true">↗</span></a>
@@ -131,20 +132,21 @@ function observeMasonry(grid, images) {
       return;
     }
 
-    const gap = parseFloat(style.columnGap);
-    const columnWidth = (width - gap * (columns - 1)) / columns;
+    const columnGap = parseFloat(style.columnGap);
+    const rowGap = parseFloat(style.rowGap);
+    const columnWidth = (width - columnGap * (columns - 1)) / columns;
     const columnHeights = Array(columns).fill(0);
 
     photos.forEach((photo) => {
       const column = columnHeights.indexOf(Math.min(...columnHeights));
       const image = images[Number(photo.dataset.photo)];
       photo.style.width = `${columnWidth}px`;
-      photo.style.left = `${column * (columnWidth + gap)}px`;
+      photo.style.left = `${column * (columnWidth + columnGap)}px`;
       photo.style.top = `${columnHeights[column]}px`;
-      columnHeights[column] += columnWidth * image.height / image.width + gap;
+      columnHeights[column] += columnWidth * image.height / image.width + rowGap;
     });
 
-    grid.style.height = `${Math.max(...columnHeights) - gap}px`;
+    grid.style.height = `${Math.max(...columnHeights) - rowGap}px`;
     grid.classList.add("masonry");
   }
 
