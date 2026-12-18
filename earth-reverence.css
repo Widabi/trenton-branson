@@ -100,7 +100,6 @@
 .earth-voice-copy > p { max-width: 43ch; margin-top: 18px; color: var(--muted); line-height: 1.65; }
 .earth-voice:nth-child(even) > img { order: 1; }
 .earth-voice:nth-child(even) .earth-voice-copy { justify-self: end; }
-.earth-reading { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 25px; }
 
 @media (max-width: 720px) {
   .earth-hero { min-height: clamp(435px, 70svh, 630px); }

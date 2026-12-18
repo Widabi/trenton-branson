@@ -7,12 +7,12 @@
   <meta name="description" content="Fine art photography, limited edition print collections, and stories from Trenton Branson.">
   <title>Trenton Branson | Fine Art Photography</title>
   <link rel="icon" href="assets/trenton-branson-favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="earth-reverence.css">
-  <script src="collections.js" defer></script>
-  <script src="earth-reverence.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=21">
+  <link rel="stylesheet" href="earth-reverence.css?v=2">
+  <script src="collections.js?v=5" defer></script>
+  <script src="earth-reverence.js?v=2" defer></script>
   <script src="seed-to-tree.js" defer></script>
-  <script src="site.js" defer></script>
+  <script src="site.js?v=17" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -24,8 +24,8 @@
     <button class="menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false">Menu <span aria-hidden="true"></span></button>
     <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
       <div class="prints-nav">
-        <a href="#/prints">Limited Edition Prints</a>
-        <button class="submenu-toggle" type="button" aria-label="Print collections" aria-controls="print-collections" aria-expanded="false"><span class="chevron" aria-hidden="true"></span></button>
+        <a href="#/prints">Collections</a>
+        <button class="submenu-toggle" type="button" aria-label="Collections submenu" aria-controls="print-collections" aria-expanded="false"><span class="chevron" aria-hidden="true"></span></button>
         <div class="submenu" id="print-collections" hidden>
           <a href="#/prints/antarctica">Antarctica</a>
           <a href="#/prints/film-school">Film School</a>
@@ -34,10 +34,10 @@
           <a href="#/prints/flower-study">Flower Study</a>
         </div>
       </div>
-      <a href="#/behind-the-image">Behind the Image</a>
+      <a href="#/behind-the-image" hidden>Behind the Image</a>
       <a href="#/earth-reverence">Earth Reverence</a>
-      <a href="#/store">Store</a>
       <a href="#/about">About</a>
+      <a href="#/award-winning-images">Award Winning Images</a>
       <div class="header-actions">
         <a class="header-contact button button-gold" href="#/contact">Get in Touch</a>
         <div class="header-social">
@@ -57,22 +57,25 @@
 
   <main id="main" tabindex="-1">
     <section class="hero" aria-label="Featured photography" aria-roledescription="carousel">
-      <a class="hero-slide is-active" href="#/prints/baja-sur" aria-labelledby="hero-title-baja hero-action-baja">
-        <img class="hero-image" src="assets/images/baja-sur/baja-bike-tour-08248.jpg" alt="Sunlight reflecting across the water beside a rocky shore in Baja Sur" fetchpriority="high" width="1000" height="665">
+      <a class="hero-slide hero-slide-collection is-active" href="#/prints/antarctica" aria-labelledby="hero-title-antarctica hero-action-antarctica">
+        <img class="hero-image" src="assets/images/antarctica/thumb-095531-960.webp" srcset="assets/images/antarctica/thumb-095531-480.webp 480w, assets/images/antarctica/thumb-095531-960.webp 960w, assets/images/antarctica/095531.webp 2500w" sizes="100vw" alt="A blue iceberg below a snow-covered Antarctic mountain" fetchpriority="high" width="2500" height="1667">
+        <div class="hero-inner">
+          <p class="eyebrow">Fine art photography</p>
+          <h1 id="hero-title-antarctica">Antarctica</h1>
+          <span class="button button-outline" id="hero-action-antarctica">View the collection <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+      <a class="hero-slide" href="#/prints/baja-sur" aria-labelledby="hero-title-baja hero-action-baja" inert>
+        <img class="hero-image" src="assets/images/baja-sur/baja-bike-tour-08248.jpg" alt="Sunlight reflecting across the water beside a rocky shore in Baja Sur" fetchpriority="low" width="1000" height="665">
         <div class="hero-inner">
           <p class="eyebrow">Fine art photography</p>
           <h1 id="hero-title-baja">Baja Sur</h1>
           <span class="button button-outline" id="hero-action-baja">View the collection <span aria-hidden="true">↗</span></span>
         </div>
       </a>
-      <a class="hero-slide hero-slide-catskills" href="#/about" aria-labelledby="hero-title-catskills hero-action-catskills" inert>
-        <img class="hero-image" src="assets/images/catskills.jpg" alt="Water flowing between moss-covered rocks in the Catskills" width="1650" height="1100" fetchpriority="low">
-        <div class="hero-inner">
-          <p class="eyebrow">Fine art photography</p>
-          <h1 id="hero-title-catskills">Catskills</h1>
-          <span class="button button-outline" id="hero-action-catskills">About Trenton <span aria-hidden="true">↗</span></span>
-        </div>
-      </a>
+    </section>
+    <section class="hero-tiles-preview" aria-label="Featured photography" hidden>
+      <div class="hero-tiles-grid"></div>
     </section>
     <section class="section shell" id="home-collections" aria-labelledby="home-collections-title">
       <div class="section-heading">
@@ -84,7 +87,7 @@
     <section class="home-reverence" aria-labelledby="home-reverence-title">
       <div class="shell home-reverence-inner">
         <figure class="home-reverence-figure">
-          <div class="home-reverence-media">
+          <div class="earth-rotation-media">
             <img src="assets/images/nasa-apollo-17-blue-marble.jpg" alt="Earth from space, with white clouds over the continents and oceans" width="1080" height="1080" loading="lazy" decoding="async">
             <!-- The rotation uses NASA Goddard's Blue Marble satellite mosaic. -->
             <video data-src="assets/images/nasa-blue-marble-rotation.mp4" width="576" height="576" muted playsinline loop preload="none" aria-hidden="true"></video>
@@ -107,7 +110,7 @@
           <p>Individually numbered fine art photographs, each holding the light of one place at one moment.</p>
           <p class="home-prints-partner">Help a new tree take root. You can choose to have one tree planted with each limited edition print you purchase, through our partnership with <a href="https://theclimateforce.org/">ClimateForce</a>.</p>
           <div class="home-prints-links">
-            <a class="button button-gold" href="#/prints">Explore the prints <span aria-hidden="true">↗</span></a>
+            <a class="button button-gold" href="#/prints">Explore the collections <span aria-hidden="true">↗</span></a>
             <a class="text-link" href="#/contact?plant-tree=1">Request tree planting <span aria-hidden="true">↗</span></a>
           </div>
         </div>
@@ -117,10 +120,10 @@
       </div>
     </section>
     <section class="home-about" aria-labelledby="home-about-title">
-      <img src="assets/images/home-abstract-ice.jpg" alt="" width="2172" height="724" loading="lazy" decoding="async">
+      <img src="assets/images/antarctica/thumb-101538-960.webp" srcset="assets/images/antarctica/thumb-101538-480.webp 480w, assets/images/antarctica/thumb-101538-960.webp 960w, assets/images/antarctica/101538.webp 2500w" sizes="100vw" alt="" width="2500" height="1667" loading="lazy" decoding="async">
       <div class="shell">
         <h2 id="home-about-title">About Trenton</h2>
-        <p>Trenton Branson is a photographer, filmmaker, and founder of WiDABi. From the Sierra Nevada to Antarctica, his work brings together visual storytelling, conservation, and the arts.</p>
+        <p>Trenton Branson is an award-winning photographer, filmmaker, and founder of WiDABi. From the Sierra Nevada to Antarctica, he uses visual storytelling and technology to champion the arts, strengthen communities, and share the work of people protecting the natural world.</p>
         <a class="button button-outline" href="#/about">Read the bio <span aria-hidden="true">↗</span></a>
       </div>
     </section>
@@ -157,10 +160,10 @@
           <li>
             <a href="#/prints">
               <svg class="footer-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 5"/><circle cx="16" cy="8" r="1"/></svg>
-              <span>Limited Edition Prints</span>
+              <span>Collections</span>
             </a>
           </li>
-          <li>
+          <li hidden>
             <a href="#/behind-the-image">
               <svg class="footer-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v14"/></svg>
               <span>Behind the Image</span>
@@ -173,15 +176,15 @@
             </a>
           </li>
           <li>
-            <a href="#/store">
-              <svg class="footer-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Zm4 2V7a3 3 0 0 1 6 0v3"/></svg>
-              <span>Store</span>
-            </a>
-          </li>
-          <li>
             <a href="#/about">
               <svg class="footer-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>
               <span>About</span>
+            </a>
+          </li>
+          <li>
+            <a href="#/award-winning-images">
+              <svg class="footer-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m9 13-2 8 5-3 5 3-2-8"/></svg>
+              <span>Award Winning Images</span>
             </a>
           </li>
           <li>

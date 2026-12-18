@@ -2,27 +2,27 @@ const earthObservations = [
   {
     slug: "film-school",
     heading: "Notice the light",
-    copy: "Watch where the light falls. A shaft of sunlight in the woods and the evening glow on a kitchen wall can give familiar shapes a different life.",
+    copy: "Pay attention to where the light lands, not just what it’s hitting. A sliver of sun cutting through the woods changes a scene the same way late-afternoon glow sliding across your kitchen wall does. Same familiar shapes, completely different mood.",
   },
   {
     slug: "flower-study",
     heading: "Get a little closer",
-    copy: "A single flower can occupy your attention for a while. Notice the folds of a petal, the shadow at its base, and the way its color changes as you move.",
+    copy: "You can spend a surprising amount of time with one flower if you let yourself. Wait until you notice how a petal folds over itself, the tiny shadow pooled at its base, and the way the color shifts the second you tilt your head.",
   },
   {
     slug: "rock-and-sky",
     heading: "Look into the shade",
-    copy: "The sandstone frames a view of the canyon and holds its own detail in the shade. Try looking at the darkest part of a familiar scene and give your eyes time to adjust.",
+    copy: "Here, sandstone frames the canyon, yet half the real texture is hiding in the shadows. Try looking straight into the darkest corner of a view you think you know, and just hang tight long enough for your eyes to catch up.",
   },
   {
     slug: "baja-sur",
     heading: "Return at dusk",
-    copy: "At dusk, palms become silhouettes and the sky carries the color. Go back to a place you usually pass in daylight and see which details stay with you.",
+    copy: "When the sun drops, palms flatten into cutouts and the whole sky takes over the color. Next time you’re near a spot you only ever see at noon, swing back around dusk. Notice what disappears, and what suddenly stays with you.",
   },
   {
     slug: "antarctica",
     heading: "Notice what changes",
-    copy: "Cloud, water, and ice make change easy to see here. A puddle icing over or a gust turning the leaves on your street offers a smaller version of the same lesson.",
+    copy: "Here, cloud, water, and ice put change right in front of your face. You can’t miss it. Back home it’s quieter, just smaller: a puddle skinning over with ice, or a sudden gust flipping the leaves down your street. Same lesson, closer to home.",
   },
 ];
 
@@ -35,7 +35,7 @@ const earthVoices = [
     width: 467,
     height: 700,
     alt: "Light catching the curved sandstone walls of Antelope Canyon",
-    copy: "Every photograph begins with choices. Where I stand, when I press the shutter, and what I leave outside the frame shape how someone else sees the place.",
+    copy: "Nothing in a photograph is accidental, even the quiet ones. Where I plant my feet, the split second I press the shutter, and everything I choose to leave outside the frame all nudge how someone else sees a place they’ve never stood in.",
   },
   {
     author: "Ansel Adams",
@@ -44,7 +44,7 @@ const earthVoices = [
     width: 700,
     height: 699,
     alt: "A creek flowing beneath yellow autumn leaves and a footbridge",
-    copy: "Staying with a scene a little longer can reveal what a passing glance misses. I might first notice the autumn leaves, then see a patch of sky moving in the creek below.",
+    copy: "Most of us walk right past the best part. I’ll stop for the autumn leaves, stay there an extra minute, and suddenly notice a strip of sky drifting through the creek underneath them. Waiting pays off.",
   },
   {
     author: "John Paul Caponigro",
@@ -53,7 +53,7 @@ const earthVoices = [
     width: 467,
     height: 700,
     alt: "A close view of pink petals curling around an opening flower",
-    copy: "Kneel beside a flower or come back after the light has changed. A small shift in where you stand can change what you thought you knew about a place.",
+    copy: "Kneel beside a flower, or come back to the exact same corner after the light has shifted. Moving even a few feet can undo whatever you thought you already knew about a place.",
   },
 ];
 
@@ -72,7 +72,7 @@ function earthReverence() {
       <div class="earth-voice-copy">
         <figure>
           <blockquote cite="${earthQuoteSource}"><p>“${quote}”</p></blockquote>
-          <figcaption>${author}</figcaption>
+          <figcaption>— ${author}</figcaption>
         </figure>
         <p>${copy}</p>
       </div>
@@ -95,7 +95,7 @@ function earthReverence() {
       <img src="${imagePath("catskills.jpg")}" alt="A stream flowing between moss-covered rocks in the Catskills" width="1650" height="1100" fetchpriority="high">
       <div class="shell earth-hero-copy">
         <h1 id="earth-title">Earth <span>Reverence</span></h1>
-        <p>Finding beauty in the places we already know.</p>
+        <p>Finding beauty in the places we already thought we knew.</p>
         <button class="button button-outline" type="button" data-earth-begin>Begin here <span aria-hidden="true">↓</span></button>
       </div>
     </section>
@@ -103,10 +103,10 @@ function earthReverence() {
     <section class="shell section earth-essay" aria-labelledby="earth-begin" data-earth-reveal>
       <h2 id="earth-begin" tabindex="-1">Begin where you are</h2>
       <div class="earth-prose">
-        <p class="earth-lead">When we look thousands of miles away for beauty, it’s easy to overlook the place we call home. I want to bring the curiosity of arriving somewhere new to my own doorstep.</p>
-        <p>I think of a sitting place as somewhere close enough to return to often. It might be a doorstep, a bench on your usual walk, or a patch of shade beneath a familiar tree. Sit there for a while and the place begins to show you its rhythms. Rain gives a patch of pavement a sky of its own. A flower opens where you’ve been passing all week.</p>
-        <p>Returning changes what I’m able to sense. I start to hear which bird arrives first, feel when the air turns before rain, and recognize where the last light falls. Those details give me a sense of place. Over time, paying attention becomes a way of feeling that I belong.</p>
-        <p>Photography gives me a reason to stay with those small changes. A photograph can let someone halfway around the world share that moment, across languages and cultures. It can also send us back to our own neighborhood with fresh eyes.</p>
+        <p class="earth-lead">It’s funny how far we’ll travel looking for somewhere breathtaking while barely glancing at the street outside our own front door. I catch myself doing it all the time. Lately, I’ve been trying to bring that wide-eyed feeling of landing somewhere brand new right back to my own doorstep.</p>
+        <p>To me, a sitting place doesn’t need to be grand or remote, just close enough that you’ll actually go back. Your front steps. A bench halfway through your usual walk. A strip of shade under a tree you pass every day without thinking. Stay put long enough and the quieter stuff starts showing up on its own. Rain turns a cracked patch of pavement into a mirror for the clouds. A flower opens in the exact spot you rushed past all week.</p>
+        <p>Going back—really going back—changes what I even notice. I start knowing which bird shows up first in the morning. I feel that faint shift in the air right before it rains, or learn which fence post catches the last warm streak of sun. Slowly, those tiny details stop feeling like background noise. They make a place feel familiar in a deeper way, like somewhere I actually belong.</p>
+        <p>That’s what a camera gives me more than anything else: an excuse to linger. Sure, I love that a single photo can carry one quiet minute halfway across the world, past any language barrier. Even more, though, I love when it sends someone back out onto their own block looking around a little differently.</p>
       </div>
     </section>
 
@@ -114,7 +114,7 @@ function earthReverence() {
       <div class="shell section">
         <div class="earth-gallery-heading" data-earth-reveal>
           <h2 id="earth-gallery-title">Five ways to look closer</h2>
-          <p>These photographs come from different places. Each invites a way of looking you can practice right outside your door.</p>
+          <p>These photographs come from very different corners of the world, yet the habit behind each one works just as well five minutes from your house.</p>
         </div>
         <div class="earth-tabs" role="tablist" aria-label="Gallery photographs">${tabs}</div>
         ${panels}
@@ -126,8 +126,8 @@ function earthReverence() {
         <div class="earth-essay earth-voices-intro" data-earth-reveal>
           <h2 id="earth-voices-title">What we choose to share</h2>
           <div class="earth-prose">
-            <p class="earth-lead">The images we see every day shape what we pay attention to.</p>
-            <p>A photograph can carry a small moment from one place to almost anywhere. When I decide what to share, I think about how I’ve treated the people and places in the frame and what I’m inviting others to notice. I want the images I put into the world to make room for curiosity, tenderness, and hope.</p>
+            <p class="earth-lead">We’re shaped by whatever we spend our days looking at.</p>
+            <p>Knowing a photo can travel almost anywhere in seconds makes me slow down before I share it. I catch myself asking a few simple questions: <em>Did I treat the people and places in this frame with respect? And what am I actually pointing someone else toward?</em> I don’t want to add more noise. If I’m going to put an image out into the world, I hope it leaves people a little more curious, a little softer toward what’s around them, and maybe a touch more hopeful.</p>
           </div>
         </div>
         <div class="earth-voice-rows">${voiceRows}</div>
@@ -137,15 +137,10 @@ function earthReverence() {
     <section class="shell section earth-essay earth-closing" aria-labelledby="earth-care" data-earth-reveal>
       <h2 id="earth-care">Attention becomes care</h2>
       <div class="earth-prose">
-        <p class="earth-lead">For me, making a photograph can be a spiritual practice. It begins with being still long enough to feel part of the place I’m looking at.</p>
-        <p>Watching otters play in a wetland brings Llewellyn Vaughan-Lee back to a sense of kinship with the living world. His account helps me understand spiritual ecology as something I can experience in an ordinary moment. In a sitting place close to home, the water, the birds, and my own presence belong to the same moment.</p>
-        <p>The practice is simple. I sit long enough to hear the water as the wind lets up. I watch a reflection sharpen, then decide whether to move, make a photograph, or keep waiting. Letting the place set the pace makes me more sensitive to details I’d normally pass by. And when I share the image, someone else can spend a moment with what I saw.</p>
-        <p>In the passage Creative Camera Work shares as <em>Light of Life</em>, Vaughan-Lee calls for images that give us hope and help us imagine new ways of living, grounded in everyday experience. A photograph of a familiar tree can bring its small community into view. The next time I pass it, I might look for a bird returning to its nest or notice who comes to rest in its shade. Seeing more of the life a place holds changes how I walk through it and what I feel moved to care for.</p>
-        <p>Choose a sitting place close to home. If you bring a camera, give yourself a few minutes to look and listen before lifting it. Come back at another hour and see what you notice this time. Let that way of paying attention carry into the rest of your day.</p>
-        <div class="earth-reading">
-          <a class="text-link" href="https://kosmosjournal.org/kj_article/watching-river-otters/">Watching River Otters <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="https://creativecamerawork.com/light/">Light of Life <span aria-hidden="true">↗</span></a>
-        </div>
+        <p class="earth-lead">At its best, taking a photo feels like a spiritual practice to me. It doesn’t start with gear or settings. It starts with sitting still long enough to stop feeling like a visitor passing through—until the water, the birds, and the simple fact that I’m there all belong to the same moment.</p>
+        <p>Honestly, the practice couldn’t be simpler. I sit until the wind lets up and I can hear the water again. I watch a reflection settle and sharpen. Then I ask myself whether to shift over, take the shot, or just keep waiting. Letting the place set the pace forces me to stop rushing, and I start picking up on life I’d normally walk straight past. Sharing the image afterward feels like pulling up a chair so someone else can sit with what I saw for a second.</p>
+        <p>When you really photograph one familiar tree, it stops being scenery and starts looking like a neighborhood. The next time I pass it, I’m checking for a bird returning to its nest or noticing who ducked into its shade for a breather. Once you see how much life a place is quietly holding, you don’t walk through it the same way. You start wanting to look after it.</p>
+        <p>So pick a sitting place close to home. If you bring a camera, leave it resting in your lap for a few minutes and just look and listen first. Come back at another hour and see who shows up this time. And see what happens if you carry that same way of paying attention with you into the rest of your day.</p>
       </div>
     </section>
   </article>`;
