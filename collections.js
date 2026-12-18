@@ -7,7 +7,6 @@ const collections = {
     thumbnailSizes: "(max-width: 560px) 90vw, (max-width: 840px) 45vw, (max-width: 1540px) 30vw, 455px",
     shuffleImages: true,
     offerPrints: false,
-    copyrightOwner: "Trenton Branson",
     images: [
       { path: "antarctica/104307.webp", width: 2500, height: 1000, alt: "Seabirds fly above two surfacing whales and a snow-covered peak" },
       { path: "antarctica/150608.webp", tags: ["removed"], width: 2500, height: 1668, alt: "A ribbed blue iceberg under a dark overcast sky" },
@@ -76,7 +75,6 @@ const collections = {
   },
   "film-school": {
     title: "Film School",
-    showInHero: false,
     cover: "film-school/morninglight.jpg",
     coverAlt: "Sunlight cutting through a forest",
     images: [

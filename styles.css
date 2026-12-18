@@ -637,7 +637,7 @@ body:has(.photo-grid[data-gallery="film-school"]) { --photo-frame-color: #000; }
   align-items: center;
   gap: 20px 36px;
   padding: clamp(18px, 3vw, 40px) clamp(26px, 5vw, 64px);
-  background: var(--gold);
+  background: var(--gold) url("assets/images/earth-reverence-contours.webp") center / cover no-repeat;
   color: var(--black);
 }
 .about-next-panel h2 { color: var(--forest); }

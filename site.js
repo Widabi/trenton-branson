@@ -20,8 +20,6 @@ const viewerStatus = viewer.querySelector('[role="status"]');
 const previousPhoto = viewer.querySelector(".lightbox-prev");
 const nextPhoto = viewer.querySelector(".lightbox-next");
 const passingTheTorchRoute = "behind-the-image/passing-the-torch";
-const heroImageHistoryKey = "homepage-hero-images";
-let lastHeroImages = {};
 let activeCollection;
 let photoIndex = 0;
 let galleryObserver;
@@ -60,7 +58,7 @@ function shufflePhotos(images) {
 }
 
 function gallery(slug, sourceCollection = collections[slug]) {
-  const visibleImages = visibleCollectionImages(sourceCollection);
+  const visibleImages = sourceCollection.images.filter(({ tags }) => !tags?.includes("removed"));
   const collection = {
     ...sourceCollection,
     images: sourceCollection.shuffleImages ? shufflePhotos(visibleImages) : visibleImages,
@@ -79,16 +77,12 @@ function gallery(slug, sourceCollection = collections[slug]) {
       ${collection.images.slice(storyPhotoCount).map((_, index) => galleryPhoto(collection, storyPhotoCount + index)).join("")}
     </div>
     <div class="gallery-footer">
-      ${collection.copyrightOwner ? `<p class="gallery-copyright">All photographs &copy; ${collection.copyrightOwner}. For image use and licensing, <a href="#/contact">contact Trent</a>.</p>` : ""}
+      ${Object.hasOwn(collections, slug) ? '<p class="gallery-copyright">All photographs &copy; Trenton Branson. For image use and licensing, <a href="#/contact">contact Trent</a>.</p>' : ""}
       ${collection.offerPrints === false ? "" : `<a class="button button-outline" href="#/contact?collection=${slug}">Inquire about a print <span aria-hidden="true">↗</span></a>`}
       ${slug === "film-school" ? `<a class="text-link" href="#/award-winning-images">Award Winning Images <span aria-hidden="true">↗</span></a>` : ""}
       <a class="text-link" href="${parentHref}">${parentLabel} <span aria-hidden="true">↗</span></a>
     </div>
   </section>`;
-}
-
-function visibleCollectionImages(collection) {
-  return collection.images.filter(({ tags }) => !tags?.includes("removed"));
 }
 
 function galleryPhoto(collection, index, thumbnailSizes = collection.thumbnailSizes) {
@@ -157,65 +151,6 @@ function observeMasonry(grid, images) {
   layout();
   galleryObserver = new ResizeObserver(layout);
   galleryObserver.observe(grid);
-}
-
-function populateHeroSlides(hero) {
-  try {
-    lastHeroImages = JSON.parse(localStorage.getItem(heroImageHistoryKey)) ?? lastHeroImages;
-  } catch {
-    // Keep the in-memory selections if browser storage is unavailable.
-  }
-
-  const existingSlides = new Map(Array.from(hero.querySelectorAll(".hero-slide"), (slide) => [slide.getAttribute("href"), slide]));
-  for (const [slug, collection] of Object.entries(collections)) {
-    if (collection.showInHero === false) continue;
-    const horizontal = visibleCollectionImages(collection).filter(({ width, height }) => width > height);
-    if (!horizontal.length) continue;
-
-    const alternatives = horizontal.filter(({ path }) => path !== lastHeroImages[slug]);
-    const candidates = alternatives.length ? alternatives : horizontal;
-    const photo = candidates[Math.floor(Math.random() * candidates.length)];
-    const href = "#/prints/" + slug;
-    let slide = existingSlides.get(href);
-    if (!slide) {
-      hero.insertAdjacentHTML("beforeend", `<a class="hero-slide hero-slide-collection" href="${href}" aria-labelledby="hero-title-${slug} hero-action-${slug}" inert>
-        <img class="hero-image" alt="" fetchpriority="low">
-        <div class="hero-inner">
-          <p class="eyebrow">Fine art photography</p>
-          <h1 id="hero-title-${slug}">${collection.title}</h1>
-          <span class="button button-outline" id="hero-action-${slug}">View the collection <span aria-hidden="true">↗</span></span>
-        </div>
-      </a>`);
-      slide = hero.lastElementChild;
-    }
-    setHeroImage(slide.querySelector(".hero-image"), collection, photo);
-    lastHeroImages[slug] = photo.path;
-  }
-
-  try {
-    localStorage.setItem(heroImageHistoryKey, JSON.stringify(lastHeroImages));
-  } catch {
-    // A new page load can still pick a random image without stored history.
-  }
-}
-
-function setHeroImage(image, collection, { path, width, height, alt }) {
-  const source = imagePath(path);
-  image.width = width;
-  image.height = height;
-  image.alt = path === collection.cover ? collection.coverAlt : alt ?? `${collection.title} photograph`;
-
-  if (!collection.thumbnailWidths) {
-    image.src = source;
-    return;
-  }
-
-  const thumbnail = imagePath(path.replace("/", "/thumb-")).replace(/\.webp$/, "");
-  const widths = collection.thumbnailWidths.filter((size) => size < width);
-  const srcset = widths.map((size) => `${thumbnail}-${size}.webp ${size}w`);
-  image.sizes = "100vw";
-  image.srcset = [...srcset, `${source} ${width}w`].join(", ");
-  image.src = widths.length ? `${thumbnail}-${widths.at(-1)}.webp` : source;
 }
 
 function initializeHero(hero) {
@@ -602,7 +537,6 @@ function render({ moveFocus = false } = {}) {
     if (main.querySelector("#home-collections") === null) main.innerHTML = homeMarkup;
     const hero = main.querySelector(".hero");
     if (hero) {
-      populateHeroSlides(hero);
       const preview = main.querySelector(".hero-tiles-preview");
       if (preview && new URLSearchParams(location.search).get("hero-preview") === "tiles") {
         renderHeroTiles(hero, preview);
@@ -695,6 +629,7 @@ document.addEventListener("click", (event) => {
   if (!header.contains(event.target) && !newsletterDialog.contains(event.target)) setMenu(false);
   if (event.target.closest(".newsletter-trigger")) newsletterDialog.showModal();
 });
+document.addEventListener("contextmenu", (event) => event.preventDefault());
 document.addEventListener("dragstart", (event) => {
   if (event.target instanceof Element && event.target.matches("img, :is(a, button):has(img)")) {
     event.preventDefault();
@@ -752,6 +687,6 @@ observeOrbit(footerOrbit);
 
 window.addEventListener("hashchange", () => render({ moveFocus: true }));
 window.addEventListener("pageshow", (event) => {
-  if (event.persisted && (activeCollection?.shuffleImages || main.querySelector(".hero"))) render();
+  if (event.persisted && activeCollection?.shuffleImages) render();
 });
 render();

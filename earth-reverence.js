@@ -43,7 +43,7 @@ const earthVoices = [
     width: 700,
     height: 699,
     alt: "A creek flowing beneath yellow autumn leaves and a footbridge",
-    copy: "Most of us walk right past the best part. I’ll stop for the autumn leaves, stay there an extra minute, and suddenly notice a strip of sky drifting through the creek underneath them. Waiting pays off.",
+    copy: "Most of us walk right past the best part. I’ll stop for the autumn leaves, stay there an extra minute, and suddenly notice a strip of sky drifting through the creek underneath them. Waiting invites sensitivty, slowing down brings reverence.",
   },
   {
     author: "John Paul Caponigro",
@@ -52,7 +52,7 @@ const earthVoices = [
     width: 467,
     height: 700,
     alt: "A close view of pink petals curling around an opening flower",
-    copy: "Kneel beside a flower, or come back to the exact same corner after the light has shifted. Moving even a few feet can undo whatever you thought you already knew about a place.",
+    copy: "Kneel beside a flower, or come back to the exact same corner after the light has shifted. Changing our gaze can rewrite whatever you thought you already knew about a place.",
   },
 ];
 
@@ -105,10 +105,10 @@ function earthReverence() {
         <img src="${imagePath("rock-and-sky/thumb-canyon-chelly-145450-october-30-2019.jpg")}" alt="A sandstone opening frames a sunlit tree at Canyon de Chelly" width="467" height="700" loading="lazy" decoding="async">
       </div>
       <div class="earth-prose">
-        <p class="earth-lead">It’s funny how far we’ll travel looking for somewhere breathtaking while barely glancing at the street outside our own front door. I catch myself doing it all the time. Lately, I’ve been trying to bring that wide-eyed feeling of landing somewhere brand new right back to my own doorstep.</p>
-        <p>To me, a sitting place doesn’t need to be grand or remote, just close enough that you’ll actually go back. Your front steps. A bench halfway through your usual walk. A strip of shade under a tree you pass every day without thinking. Stay put long enough and the quieter stuff starts showing up on its own. Rain turns a cracked patch of pavement into a mirror for the clouds. A flower opens in the exact spot you rushed past all week.</p>
-        <p>Going back—really going back—changes what I even notice. I start knowing which bird shows up first in the morning. I feel that faint shift in the air right before it rains, or learn which fence post catches the last warm streak of sun. Slowly, those tiny details stop feeling like background noise. They make a place feel familiar in a deeper way, like somewhere I actually belong.</p>
-        <p>That’s what a camera gives me more than anything else: an excuse to linger. Sure, I love that a single photo can carry one quiet minute halfway across the world, past any language barrier. Even more, though, I love when it sends someone back out onto their own block looking around a little differently.</p>
+        <p class="earth-lead">It’s a unique part of the human-experience; how far we’ll travel looking for somewhere breathtaking while barely glancing at the majestic tree standing tall outside our own back door. I catch myself doing it at times. More &amp; more, I’ve been trying to bring that wide-eyed feeling of landing somewhere brand new right back to my own doorstep.</p>
+        <p>To me, a sitting place doesn’t need to be grand or remote, just close enough that you’ll actually go back. Your front steps. A bench halfway through your usual walk. A strip of shade under a tree you pass every day without thinking. Stay put long enough and the quieter revelations start showing up on their own. Rain turns a cracked patch of pavement into a mirror for the clouds. A flower opens in praise at that exact spot you rushed past all week.</p>
+        <p>Going back—really going back—changes what I even notice. I start knowing which bird shows up first in the morning. I feel that faint shift in the air right before a storm rolls in or learn which fence post catches the last warm streak of sun. Slowly, those tiny details stop feeling like background noise. They make a place feel familiar in a deeper way, like somewhere I belong, a place I can nurture in my own unique way.</p>
+        <p>That’s what a camera gives me more than anything else: an excuse to linger, a sensitivity to go deeper. Of course I love that a single photo can carry one quiet minute halfway across the world, past any language barrier. Even more, though, I love when it sends someone back out onto their own block looking around a little differently.</p>
       </div>
     </section>
 
@@ -140,9 +140,9 @@ function earthReverence() {
       <div class="earth-closing-copy">
         <h2 id="earth-care">Attention becomes care</h2>
         <div class="earth-prose">
-          <p class="earth-lead">At its best, taking a photo feels like a spiritual practice to me. It doesn’t start with gear or settings. It starts with sitting still long enough to stop feeling like a visitor passing through—until the water, the birds, and the simple fact that I’m there all belong to the same moment.</p>
-          <p>Honestly, the practice couldn’t be simpler. I sit until the wind lets up and I can hear the water again. I watch a reflection settle and sharpen. Then I ask myself whether to shift over, take the shot, or just keep waiting. Letting the place set the pace forces me to stop rushing, and I start picking up on life I’d normally walk straight past. Sharing the image afterward feels like pulling up a chair so someone else can sit with what I saw for a second.</p>
-          <p>When you really photograph one familiar tree, it stops being scenery and starts looking like a neighborhood. The next time I pass it, I’m checking for a bird returning to its nest or noticing who ducked into its shade for a breather. Once you see how much life a place is quietly holding, you don’t walk through it the same way. You start wanting to look after it.</p>
+          <p class="earth-lead">Making an image is a spiritual practice to me. It doesn’t start with gear or settings. It starts with sitting still long enough to stop feeling like a visitor passing through—until the water, the birds, and the simple fact that I’m fully present all belong to the same moment.</p>
+          <p>I sit in stillness until I can feel the wind, listen to the voice of the water, or watch a reflection settle and sharpen. Letting the place set the pace forces me to stop rushing, and I start picking up on life I’d normally walk straight past. Sharing the image afterward feels like pulling up a chair so someone else can sit with what I saw for a second, to feel what I felt.</p>
+          <p>When you really photograph one familiar tree, it stops being scenery and starts looking like a neighborhood. The next time I pass it, I’m checking for a bird returning to its nest or noticing who ducked into its shade for a moment to rest. Once you see how much life a place is quietly holding, you don’t walk through it the same way. You start wanting to look after it.</p>
           <p>So pick a sitting place close to home. If you bring a camera, leave it resting in your lap for a few minutes and just look and listen first. Come back at another hour and see who shows up this time. And see what happens if you carry that same way of paying attention with you into the rest of your day.</p>
         </div>
       </div>
