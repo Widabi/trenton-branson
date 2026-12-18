@@ -7,6 +7,7 @@ const site = {
 const main = document.querySelector("main");
 const homeMarkup = main.innerHTML;
 const header = document.querySelector(".site-header");
+const headerSocial = header.querySelector(".header-social");
 const menu = document.querySelector(".menu-toggle");
 const printsNav = header.querySelector(".prints-nav");
 const submenu = printsNav.querySelector(".submenu-toggle");
@@ -18,6 +19,9 @@ const viewerImage = viewer.querySelector("img");
 const viewerStatus = viewer.querySelector('[role="status"]');
 const previousPhoto = viewer.querySelector(".lightbox-prev");
 const nextPhoto = viewer.querySelector(".lightbox-next");
+const passingTheTorchRoute = "behind-the-image/passing-the-torch";
+const heroImageHistoryKey = "homepage-hero-images";
+let lastHeroImages = {};
 let activeCollection;
 let photoIndex = 0;
 let galleryObserver;
@@ -46,28 +50,52 @@ function collectionIndex() {
   </section>`;
 }
 
-function gallery(slug, collection = collections[slug]) {
+function shufflePhotos(images) {
+  const shuffled = [...images];
+  for (let index = shuffled.length - 1; index > 0; index--) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+  }
+  return shuffled;
+}
+
+function gallery(slug, sourceCollection = collections[slug]) {
+  const visibleImages = visibleCollectionImages(sourceCollection);
+  const collection = {
+    ...sourceCollection,
+    images: sourceCollection.shuffleImages ? shufflePhotos(visibleImages) : visibleImages,
+  };
   activeCollection = collection;
   const { href: parentHref, label: parentLabel } = collection.parent ?? { href: "#/prints", label: "All collections" };
+  const storyPhotoCount = collection.storyPhotoCount ?? 0;
   return `<section class="section shell">
     <div class="page-heading">
       <a class="breadcrumb" href="${parentHref}">← ${parentLabel}</a>
       <h1>${collection.title}</h1>
       ${collection.description ? `<p>${collection.description}</p>` : ""}
     </div>
+    ${collection.story?.(collection) ?? ""}
     <div class="photo-grid" data-gallery="${slug}">
-      ${collection.images.map((image, index) => {
-        const label = photoLabel(collection, index);
-        return `<button class="photo" type="button" data-photo="${index}" aria-label="Enlarge ${label}">${galleryThumbnail(image, collection, label, index)}</button>`;
-      }).join("")}
+      ${collection.images.slice(storyPhotoCount).map((_, index) => galleryPhoto(collection, storyPhotoCount + index)).join("")}
     </div>
-    ${collection.story ?? ""}
     <div class="gallery-footer">
+      ${collection.copyrightOwner ? `<p class="gallery-copyright">All photographs &copy; ${collection.copyrightOwner}. For image use and licensing, <a href="#/contact">contact Trent</a>.</p>` : ""}
       ${collection.offerPrints === false ? "" : `<a class="button button-outline" href="#/contact?collection=${slug}">Inquire about a print <span aria-hidden="true">↗</span></a>`}
       ${slug === "film-school" ? `<a class="text-link" href="#/award-winning-images">Award Winning Images <span aria-hidden="true">↗</span></a>` : ""}
       <a class="text-link" href="${parentHref}">${parentLabel} <span aria-hidden="true">↗</span></a>
     </div>
   </section>`;
+}
+
+function visibleCollectionImages(collection) {
+  return collection.images.filter(({ tags }) => !tags?.includes("removed"));
+}
+
+function galleryPhoto(collection, index, thumbnailSizes = collection.thumbnailSizes) {
+  const image = collection.images[index];
+  const label = photoLabel(collection, index);
+  const thumbnail = galleryThumbnail(image, { thumbnailWidths: collection.thumbnailWidths, thumbnailSizes }, label, index);
+  return `<button class="photo" type="button" data-photo="${index}" aria-label="Enlarge ${label}">${thumbnail}</button>`;
 }
 
 function galleryThumbnail({ path, width, height }, { thumbnailWidths, thumbnailSizes }, label, index) {
@@ -86,6 +114,7 @@ function galleryThumbnail({ path, width, height }, { thumbnailWidths, thumbnailS
 
 function observeMasonry(grid, images) {
   const photos = Array.from(grid.children);
+  if (!photos.length) return;
   let previousWidth = 0;
 
   function layout() {
@@ -112,9 +141,9 @@ function observeMasonry(grid, images) {
     const columnWidth = (width - gap * (columns - 1)) / columns;
     const columnHeights = Array(columns).fill(0);
 
-    photos.forEach((photo, index) => {
+    photos.forEach((photo) => {
       const column = columnHeights.indexOf(Math.min(...columnHeights));
-      const image = images[index];
+      const image = images[Number(photo.dataset.photo)];
       photo.style.width = `${columnWidth}px`;
       photo.style.left = `${column * (columnWidth + gap)}px`;
       photo.style.top = `${columnHeights[column]}px`;
@@ -131,21 +160,62 @@ function observeMasonry(grid, images) {
 }
 
 function populateHeroSlides(hero) {
-  const existingLinks = new Set(Array.from(hero.querySelectorAll(".hero-slide"), (slide) => slide.getAttribute("href")));
-  const collectionSlides = Object.entries(collections).map(([slug, { title, cover, coverAlt, showInHero }]) => {
-    const href = "#/prints/" + slug;
-    if (showInHero === false || existingLinks.has(href)) return "";
+  try {
+    lastHeroImages = JSON.parse(localStorage.getItem(heroImageHistoryKey)) ?? lastHeroImages;
+  } catch {
+    // Keep the in-memory selections if browser storage is unavailable.
+  }
 
-    return `<a class="hero-slide hero-slide-collection" href="${href}" aria-labelledby="hero-title-${slug} hero-action-${slug}" inert>
-      <img class="hero-image" src="${imagePath(cover)}" alt="${coverAlt}" fetchpriority="low">
-      <div class="hero-inner">
-        <p class="eyebrow">Fine art photography</p>
-        <h1 id="hero-title-${slug}">${title}</h1>
-        <span class="button button-outline" id="hero-action-${slug}">View the collection <span aria-hidden="true">↗</span></span>
-      </div>
-    </a>`;
-  }).join("");
-  hero.insertAdjacentHTML("beforeend", collectionSlides);
+  const existingSlides = new Map(Array.from(hero.querySelectorAll(".hero-slide"), (slide) => [slide.getAttribute("href"), slide]));
+  for (const [slug, collection] of Object.entries(collections)) {
+    if (collection.showInHero === false) continue;
+    const horizontal = visibleCollectionImages(collection).filter(({ width, height }) => width > height);
+    if (!horizontal.length) continue;
+
+    const alternatives = horizontal.filter(({ path }) => path !== lastHeroImages[slug]);
+    const candidates = alternatives.length ? alternatives : horizontal;
+    const photo = candidates[Math.floor(Math.random() * candidates.length)];
+    const href = "#/prints/" + slug;
+    let slide = existingSlides.get(href);
+    if (!slide) {
+      hero.insertAdjacentHTML("beforeend", `<a class="hero-slide hero-slide-collection" href="${href}" aria-labelledby="hero-title-${slug} hero-action-${slug}" inert>
+        <img class="hero-image" alt="" fetchpriority="low">
+        <div class="hero-inner">
+          <p class="eyebrow">Fine art photography</p>
+          <h1 id="hero-title-${slug}">${collection.title}</h1>
+          <span class="button button-outline" id="hero-action-${slug}">View the collection <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>`);
+      slide = hero.lastElementChild;
+    }
+    setHeroImage(slide.querySelector(".hero-image"), collection, photo);
+    lastHeroImages[slug] = photo.path;
+  }
+
+  try {
+    localStorage.setItem(heroImageHistoryKey, JSON.stringify(lastHeroImages));
+  } catch {
+    // A new page load can still pick a random image without stored history.
+  }
+}
+
+function setHeroImage(image, collection, { path, width, height, alt }) {
+  const source = imagePath(path);
+  image.width = width;
+  image.height = height;
+  image.alt = path === collection.cover ? collection.coverAlt : alt ?? `${collection.title} photograph`;
+
+  if (!collection.thumbnailWidths) {
+    image.src = source;
+    return;
+  }
+
+  const thumbnail = imagePath(path.replace("/", "/thumb-")).replace(/\.webp$/, "");
+  const widths = collection.thumbnailWidths.filter((size) => size < width);
+  const srcset = widths.map((size) => `${thumbnail}-${size}.webp ${size}w`);
+  image.sizes = "100vw";
+  image.srcset = [...srcset, `${source} ${width}w`].join(", ");
+  image.src = widths.length ? `${thumbnail}-${widths.at(-1)}.webp` : source;
 }
 
 function initializeHero(hero) {
@@ -199,9 +269,9 @@ function behindTheImage() {
       <img class="story-image" src="${imagePath("antarctica-expedition.jpg")}" alt="Trenton Branson holding a camera above the Antarctic coastline" width="2000" height="1333">
       <div class="story-text">
         <h2>Antarctica</h2>
-        <p>Trenton has traveled to Antarctica on multiple expeditions with environmental advocates Robert and Barney Swan. His work with the 2041 Foundation brings photography, filmmaking, and environmental stewardship together.</p>
+        <p>Trenton has traveled to Antarctica on multiple expeditions with environmental advocates <a href="#/${passingTheTorchRoute}">Robert and Barney Swan</a>. His work with the 2041 Foundation brings photography, filmmaking, and environmental stewardship together.</p>
         <div class="story-links">
-          <a class="text-link" href="#/behind-the-image/passing-the-torch">Passing the Torch <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#/${passingTheTorchRoute}">Passing the Torch <span aria-hidden="true">↗</span></a>
           <a class="text-link" href="#/prints/antarctica">View the Antarctica gallery <span aria-hidden="true">↗</span></a>
         </div>
       </div>
@@ -229,7 +299,7 @@ function about() {
           <img src="${imagePath("trenton-branson-headshot-2026.jpg")}" alt="Studio portrait of Trenton Branson" width="1667" height="2500" fetchpriority="high">
         </figure>
         <div class="about-intro">
-          <p>Trenton Branson stands at the intersection of lens, passion, and purpose. An award winning multidisciplinary creative, photographer, and entrepreneur with 20 years of experience in digital media, web architecture, and visual storytelling, he builds platforms and tells stories that move people to care.</p>
+          <p>An award winning multidisciplinary creative, photographer, and entrepreneur with 20 years of experience in digital media, web architecture, and visual storytelling, he builds platforms and tells stories that move people to care.</p>
           <p>Driven by an early conviction that design should serve the greater good, he founded WiDABi (Web, Inspired Design, Advertising &amp; Brand Identity)—an agency dedicated to amplifying organizations rooted in wellness, community, the arts, and environmental stewardship.</p>
         </div>
       </div>
@@ -239,7 +309,7 @@ function about() {
       <div class="about-prose">
         <h2 id="about-expeditions-title">From the Sierra to Antarctica</h2>
         <p>Shaped by an upbringing between the rugged granite peaks of Northern California’s Sierra Nevada and the civic pulse of the Washington, D.C. suburbs, Trenton learned early how to bridge wild spaces and public spaces. That perspective has carried his camera to the farthest reaches of the globe.</p>
-        <p>Working alongside visionary nonprofits such as the Gesundheit Institute and the 2041 Foundation, he has contributed filmmaking, photography, and technical leadership in some of the world’s most challenging environments—including multiple expeditions to Antarctica with environmental advocates Robert and Barney Swan.</p>
+        <p>Working alongside visionary nonprofits such as the Gesundheit Institute and the 2041 Foundation, he has contributed filmmaking, photography, and technical leadership in some of the world’s most challenging environments—including multiple expeditions to Antarctica with environmental advocates <a href="#/${passingTheTorchRoute}">Robert and Barney Swan</a>.</p>
         <p>His eye for compelling, resonant imagery has also earned national acclaim, highlighted by a first-place finish in the Congressional Art Competition and an exhibition featuring his work inside the U.S. Capitol.</p>
         <div class="about-prose-links">
           <a class="text-link" href="#/award-winning-images">Award Winning Images <span aria-hidden="true">↗</span></a>
@@ -282,8 +352,7 @@ function about() {
           <h2 id="about-next-title">Earth Reverence</h2>
         </div>
         <div class="about-next-links">
-          <a class="button button-gold" href="#/earth-reverence">Read Earth Reverence <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="https://creativecamerawork.com/trenton-branson/">Creative Camera Work <span aria-hidden="true">↗</span></a>
+          <a class="button" href="#/earth-reverence">Read Earth Reverence <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
@@ -300,7 +369,7 @@ function awardWinningImages() {
       </figure>
       <figure>
         <img src="${imagePath("film-school/textures.jpg")}" alt="Black-and-white study of weathered wood and cracked masonry" width="700" height="465" loading="lazy" decoding="async">
-        <figcaption>First place in the Scholastic Art Competition.</figcaption>
+        <figcaption>First place in the Scholastic Art &amp; Writing Awards.</figcaption>
       </figure>
     </div>
   </section>`;
@@ -334,9 +403,10 @@ function contact(params) {
       <div class="contact-details">
         <p>Grass Valley, California</p>
         <p class="contact-address">${site.contactEmail}</p>
+        <div class="contact-social" role="group" aria-label="Social profiles and newsletter">${headerSocial.innerHTML}</div>
         <figure class="contact-quote">
-          <blockquote cite="https://creativecamerawork.com/contact-us/"><p>“Be still with yourself until the object of your attention affirms your presence.”</p></blockquote>
-          <figcaption><a href="https://creativecamerawork.com/contact-us/">Minor White</a></figcaption>
+          <blockquote><p>“Be still with yourself until the object of your attention affirms your presence.”</p></blockquote>
+          <figcaption>Minor White</figcaption>
         </figure>
         <figure class="contact-image">
           <img src="${imagePath("contact-snow-portrait.webp")}" alt="Trenton Branson in falling snow with blue ski goggles resting above his eyes" width="960" height="1445" decoding="async">
@@ -394,24 +464,51 @@ function initializeContact(main, params) {
 
 const passingTheTorch = {
   title: "Passing the Torch",
-  description: "Expedition portraits from Trenton Branson’s travels to Antarctica with Robert and Barney Swan and the 2041 Foundation.",
+  description: "Expedition photographs from Trenton Branson’s travels to Antarctica with Robert and Barney Swan and the 2041 Foundation.",
   parent: { href: "#/behind-the-image", label: "Behind the Image" },
   thumbnailWidths: [480, 960],
+  thumbnailSizes: "(max-width: 840px) 45vw, 340px",
   offerPrints: false,
   images: [
-    { path: "antarctica/054211.webp", width: 2500, height: 1667, alt: "Robert Swan in an orange expedition jacket with snowy Antarctic peaks behind him" },
-    { path: "antarctica/134847.webp", width: 2500, height: 1667, alt: "Two expeditioners in winter jackets walk through heavy snowfall" },
     { path: "antarctica/151645.webp", width: 2500, height: 1668, alt: "An expeditioner sits in an inflatable boat beside a sculpted iceberg" },
+    { path: "antarctica/054211.webp", width: 2500, height: 1667, alt: "Robert Swan in an orange expedition jacket with snowy Antarctic peaks behind him" },
+    { path: "antarctica/081339.webp", width: 2500, height: 1667, alt: "A speaker in a blue jacket and 2041 beanie gestures against a backdrop of snow and ice" },
+    { path: "antarctica/080814.webp", width: 2500, height: 1667, alt: "An expedition member in a red 2041 jacket crosses a snowy slope above an iceberg-filled bay" },
+    { path: "antarctica/053213.webp", width: 2500, height: 1667, alt: "An expedition member in a red 2041 jacket leans against the ship’s railing facing a flat-topped iceberg in low sunlight" },
+    { path: "antarctica/081437.webp", width: 2500, height: 1667, alt: "A small Zodiac carries expedition members across a bay below fog and sunlit Antarctic peaks" },
+    { path: "antarctica/134847.webp", width: 2500, height: 1667, alt: "Two expeditioners in winter jackets walk through heavy snowfall" },
+    { path: "antarctica/163821.webp", width: 2500, height: 1667, alt: "Expedition members pose together on the bow of a ship surrounded by snow-covered mountains" },
     { path: "antarctica/153151.webp", width: 2500, height: 1668, alt: "Portrait of an expeditioner in front of blue ice and open water" },
   ],
-  story: `<section class="gallery-story" aria-labelledby="passing-the-torch-story-title">
-    <h2 id="passing-the-torch-story-title">From the South Pole to the Daintree</h2>
-    <p>Robert “Rob” Swan was the first person to reach both the North and South Poles on foot. He turned that experience into a commitment to protect Antarctica. Through the 2041 Foundation, he has brought young people south to learn about climate change and encouraged them to take what they learned back to their own communities. <a href="https://www.robertswan.com/">Robert Swan’s biography</a> · <a href="https://www.robertswan.com/2041foundation">The 2041 Foundation</a></p>
-    <p>In December 2017, Rob and his son Barney set out on the South Pole Energy Challenge. An injury forced Rob to turn back, and Barney and the team continued to the Pole using renewable energy. When Rob returned to complete his Antarctic crossing in 2023, Barney helped support the expedition. <a href="https://www.robertswan.com/undaunted-2023">The Swans’ South Pole expeditions</a></p>
-    <p>Barney grew up in Queensland’s Daintree region. As ClimateForce’s founder and CEO, he works with First Nations partners and others to support rainforest restoration there. Through Tropical ReGen, the team plants native trees on degraded land and monitors how biodiversity changes as the forest grows. What they learn can help other land managers restore tropical landscapes. <a href="https://theclimateforce.org/ourteam">Meet the ClimateForce team</a> · <a href="https://theclimateforce.org/faqs">About Tropical ReGen</a></p>
-    <p>Rob built part of his legacy by asking people what they could do for the places they call home. Barney is taking up that challenge in the rainforest where he grew up.</p>
-  </section>`,
+  storyPhotoCount: 6,
+  story: passingTheTorchStory,
 };
+
+function passingTheTorchStory(collection) {
+  const wideImageSizes = "(max-width: 1150px) 90vw, 1072px";
+  const pairedImageSizes = "(max-width: 560px) 90vw, (max-width: 1150px) 45vw, 525px";
+  const photo = (index, sizes = wideImageSizes) => `<figure class="gallery-story-photo">
+    ${galleryPhoto(collection, index, sizes)}
+  </figure>`;
+
+  return `<article class="gallery-story" aria-labelledby="passing-the-torch-story-title">
+    <h2 id="passing-the-torch-story-title">From the South Pole to the Daintree</h2>
+    <p>Robert Swan was the first person to reach both the North and South Poles on foot. He turned that experience into a commitment to protect Antarctica. Through the 2041 Foundation, he has brought young people south to learn about climate change and encouraged them to take what they learned back to their own communities. <a href="https://www.robertswan.com/">Robert Swan’s biography</a> · <a href="https://www.robertswan.com/2041foundation">The 2041 Foundation</a></p>
+    ${photo(0)}
+    <div class="gallery-story-pair">
+      ${photo(1, pairedImageSizes)}
+      ${photo(2, pairedImageSizes)}
+    </div>
+    <p>In December 2017, Robert and his son Barney set out on the South Pole Energy Challenge. An injury forced Robert to turn back, and Barney and the team continued to the Pole using renewable energy. When Robert returned to complete his Antarctic crossing in 2023, Barney helped support the expedition. <a href="https://www.robertswan.com/undaunted-2023">The Swans’ South Pole expeditions</a></p>
+    <div class="gallery-story-pair">
+      ${photo(3, pairedImageSizes)}
+      ${photo(4, pairedImageSizes)}
+    </div>
+    ${photo(5)}
+    <p>Barney grew up in Queensland’s Daintree region. As ClimateForce’s founder and CEO, he works with First Nations partners and others to support rainforest restoration there. Through Tropical ReGen, the team plants native trees on degraded land and monitors how biodiversity changes as the forest grows. What they learn can help other land managers restore tropical landscapes. <a href="https://theclimateforce.org/ourteam">Meet the ClimateForce team</a> · <a href="https://theclimateforce.org/faqs">About Tropical ReGen</a></p>
+    <p>Robert built part of his legacy by asking people what they could do for the places they call home. Barney is taking up that challenge in the rainforest where he grew up.</p>
+  </article>`;
+}
 
 const passingTheTorchPage = [passingTheTorch.title, () => gallery("passing-the-torch", passingTheTorch)];
 
@@ -419,7 +516,7 @@ const pages = {
   prints: ["Collections", collectionIndex],
   "2041-foundation": passingTheTorchPage,
   "behind-the-image": ["Behind the Image", behindTheImage],
-  "behind-the-image/passing-the-torch": passingTheTorchPage,
+  [passingTheTorchRoute]: passingTheTorchPage,
   "earth-reverence": ["Earth Reverence", earthReverence, initializeEarthReverence],
   "award-winning-images": ["Award Winning Images", awardWinningImages],
   store: ["Store", store],
@@ -529,6 +626,13 @@ function render({ moveFocus = false } = {}) {
     main.innerHTML = '<section class="section shell"><div class="page-heading"><h1>Page not found</h1><a class="text-link" href="#/">Return home <span aria-hidden="true">↗</span></a></div></section>';
   }
 
+  for (const link of document.querySelectorAll("a[href]")) {
+    if (link.origin !== location.origin && ["http:", "https:"].includes(link.protocol)) {
+      link.target = "_blank";
+      link.relList.add("noopener");
+    }
+  }
+
   if (activeCollection) observeMasonry(main.querySelector(".photo-grid"), activeCollection.images);
   document.title = route ? title + " | Trenton Branson" : "Trenton Branson | " + title;
   document.querySelectorAll(".primary-nav a, .footer-links a").forEach((link) => {
@@ -589,6 +693,7 @@ header.addEventListener("click", (event) => {
 document.addEventListener("click", (event) => {
   if (!event.target.closest(".prints-nav")) setSubmenu(false);
   if (!header.contains(event.target) && !newsletterDialog.contains(event.target)) setMenu(false);
+  if (event.target.closest(".newsletter-trigger")) newsletterDialog.showModal();
 });
 document.addEventListener("dragstart", (event) => {
   if (event.target instanceof Element && event.target.matches("img, :is(a, button):has(img)")) {
@@ -629,7 +734,6 @@ viewer.addEventListener("click", (event) => {
   if (event.target === viewer) viewer.close();
 });
 
-header.querySelector(".newsletter-trigger").addEventListener("click", () => newsletterDialog.showModal());
 newsletterDialog.querySelector(".newsletter-close").addEventListener("click", () => newsletterDialog.close());
 document.querySelectorAll(".newsletter-form").forEach((form) => {
   if (site.newsletterAction) {
@@ -647,4 +751,7 @@ const footerOrbit = document.querySelector(".footer-orbit");
 observeOrbit(footerOrbit);
 
 window.addEventListener("hashchange", () => render({ moveFocus: true }));
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted && (activeCollection?.shuffleImages || main.querySelector(".hero"))) render();
+});
 render();

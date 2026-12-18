@@ -37,11 +37,16 @@
 .earth-essay h2, .earth-gallery h2 { font-size: clamp(2.45rem, 4.7vw, 4.75rem); }
 .earth-essay h2 { max-width: 13ch; }
 #earth-begin { scroll-margin-top: 20px; }
+.earth-begin-visual img { width: min(100%, 24rem); height: auto; margin-top: clamp(18px, 2vw, 28px); }
 .earth-prose { max-width: 61ch; }
 .earth-prose p { color: var(--muted); line-height: 1.75; }
 .earth-prose p + p { margin-top: 18px; }
 .earth-prose .earth-lead { color: var(--ink); font-size: clamp(1.06rem, 1.65vw, 1.4rem); line-height: 1.6; }
 .earth-prose p a { text-decoration-color: var(--gold-ink); text-underline-offset: .2em; }
+
+.earth-closing { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
+.earth-closing h2 { margin-bottom: clamp(18px, 2.3vw, 32px); }
+.earth-closing-photo { justify-self: end; width: min(100%, 27rem); height: auto; }
 
 .earth-gallery { background: var(--forest); }
 .earth-gallery-heading { margin-bottom: 28px; }
@@ -95,6 +100,7 @@
 .earth-voice > img { width: min(100%, 23rem); height: auto; justify-self: center; }
 .earth-voice-copy { max-width: 32rem; }
 .earth-voice blockquote { margin: 0; color: var(--forest-dark); font: 300 clamp(1.9rem, 3.75vw, 3.6rem)/1.14 var(--display); }
+.earth-voice:first-child blockquote { font-size: clamp(1.75rem, 2.8vw, 2.75rem); line-height: 1.24; }
 .earth-voice figure { padding-left: clamp(14px, 2vw, 26px); border-left: 2px solid var(--gold); }
 .earth-voice figcaption { margin-top: 11px; color: var(--gold-ink); font-size: .84rem; font-weight: 600; }
 .earth-voice-copy > p { max-width: 43ch; margin-top: 18px; color: var(--muted); line-height: 1.65; }
@@ -107,6 +113,7 @@
   .earth-hero::after { background: linear-gradient(0deg, rgb(8 20 14 / .91), rgb(8 20 14 / .57) 54%, transparent 94%); }
   .earth-essay, .earth-observation, .earth-voice { grid-template-columns: 1fr; }
   .earth-essay h2 { max-width: none; }
+  .earth-closing-photo { justify-self: start; }
   .earth-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .earth-tab { font-size: .75rem; }
   .earth-observation-copy { padding: 23px; }

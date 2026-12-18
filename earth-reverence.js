@@ -26,11 +26,10 @@ const earthObservations = [
   },
 ];
 
-const earthQuoteSource = "https://creativecamerawork.com/about-us/";
 const earthVoices = [
   {
     author: "Edward Steichen",
-    quote: "…gives form to content by a distillation of ideas…",
+    quote: "The use of the term 'art medium' is, to say the least, misleading, for it is the artist that creates a work of art not the medium. It is the artist in photography that gives form to content by a distillation of ideas, thought, experience, insight and understanding.",
     image: "rock-and-sky/antelope-canyon-0705.jpg",
     width: 467,
     height: 700,
@@ -71,7 +70,7 @@ function earthReverence() {
       <img src="${imagePath(image)}" alt="${alt}" width="${width}" height="${height}" loading="lazy" decoding="async">
       <div class="earth-voice-copy">
         <figure>
-          <blockquote cite="${earthQuoteSource}"><p>“${quote}”</p></blockquote>
+          <blockquote><p>“${quote}”</p></blockquote>
           <figcaption>— ${author}</figcaption>
         </figure>
         <p>${copy}</p>
@@ -101,7 +100,10 @@ function earthReverence() {
     </section>
 
     <section class="shell section earth-essay" aria-labelledby="earth-begin" data-earth-reveal>
-      <h2 id="earth-begin" tabindex="-1">Begin where you are</h2>
+      <div class="earth-begin-visual">
+        <h2 id="earth-begin" tabindex="-1">Begin where you are</h2>
+        <img src="${imagePath("rock-and-sky/thumb-canyon-chelly-145450-october-30-2019.jpg")}" alt="A sandstone opening frames a sunlit tree at Canyon de Chelly" width="467" height="700" loading="lazy" decoding="async">
+      </div>
       <div class="earth-prose">
         <p class="earth-lead">It’s funny how far we’ll travel looking for somewhere breathtaking while barely glancing at the street outside our own front door. I catch myself doing it all the time. Lately, I’ve been trying to bring that wide-eyed feeling of landing somewhere brand new right back to my own doorstep.</p>
         <p>To me, a sitting place doesn’t need to be grand or remote, just close enough that you’ll actually go back. Your front steps. A bench halfway through your usual walk. A strip of shade under a tree you pass every day without thinking. Stay put long enough and the quieter stuff starts showing up on its own. Rain turns a cracked patch of pavement into a mirror for the clouds. A flower opens in the exact spot you rushed past all week.</p>
@@ -135,13 +137,16 @@ function earthReverence() {
     </section>
 
     <section class="shell section earth-essay earth-closing" aria-labelledby="earth-care" data-earth-reveal>
-      <h2 id="earth-care">Attention becomes care</h2>
-      <div class="earth-prose">
-        <p class="earth-lead">At its best, taking a photo feels like a spiritual practice to me. It doesn’t start with gear or settings. It starts with sitting still long enough to stop feeling like a visitor passing through—until the water, the birds, and the simple fact that I’m there all belong to the same moment.</p>
-        <p>Honestly, the practice couldn’t be simpler. I sit until the wind lets up and I can hear the water again. I watch a reflection settle and sharpen. Then I ask myself whether to shift over, take the shot, or just keep waiting. Letting the place set the pace forces me to stop rushing, and I start picking up on life I’d normally walk straight past. Sharing the image afterward feels like pulling up a chair so someone else can sit with what I saw for a second.</p>
-        <p>When you really photograph one familiar tree, it stops being scenery and starts looking like a neighborhood. The next time I pass it, I’m checking for a bird returning to its nest or noticing who ducked into its shade for a breather. Once you see how much life a place is quietly holding, you don’t walk through it the same way. You start wanting to look after it.</p>
-        <p>So pick a sitting place close to home. If you bring a camera, leave it resting in your lap for a few minutes and just look and listen first. Come back at another hour and see who shows up this time. And see what happens if you carry that same way of paying attention with you into the rest of your day.</p>
+      <div class="earth-closing-copy">
+        <h2 id="earth-care">Attention becomes care</h2>
+        <div class="earth-prose">
+          <p class="earth-lead">At its best, taking a photo feels like a spiritual practice to me. It doesn’t start with gear or settings. It starts with sitting still long enough to stop feeling like a visitor passing through—until the water, the birds, and the simple fact that I’m there all belong to the same moment.</p>
+          <p>Honestly, the practice couldn’t be simpler. I sit until the wind lets up and I can hear the water again. I watch a reflection settle and sharpen. Then I ask myself whether to shift over, take the shot, or just keep waiting. Letting the place set the pace forces me to stop rushing, and I start picking up on life I’d normally walk straight past. Sharing the image afterward feels like pulling up a chair so someone else can sit with what I saw for a second.</p>
+          <p>When you really photograph one familiar tree, it stops being scenery and starts looking like a neighborhood. The next time I pass it, I’m checking for a bird returning to its nest or noticing who ducked into its shade for a breather. Once you see how much life a place is quietly holding, you don’t walk through it the same way. You start wanting to look after it.</p>
+          <p>So pick a sitting place close to home. If you bring a camera, leave it resting in your lap for a few minutes and just look and listen first. Come back at another hour and see who shows up this time. And see what happens if you carry that same way of paying attention with you into the rest of your day.</p>
+        </div>
       </div>
+      <img class="earth-closing-photo" src="${imagePath("antarctica/thumb-165238-480.webp")}" srcset="${imagePath("antarctica/thumb-165238-480.webp")} 480w, ${imagePath("antarctica/thumb-165238-960.webp")} 960w" sizes="(max-width: 720px) 90vw, (max-width: 1380px) 35vw, 432px" alt="A mushroom-shaped blue iceberg floats in dark Antarctic water" width="1668" height="2500" loading="lazy" decoding="async">
     </section>
   </article>`;
 }
