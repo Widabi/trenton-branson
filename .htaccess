@@ -1,0 +1,9 @@
+RewriteEngine On
+
+# Keep old collection URLs working across the HTTPS proxy and in local previews.
+RewriteCond %{HTTP_HOST} ^(?:www\.)?trentonbranson\.com$ [NC]
+RewriteRule ^prints((?:/[a-z-]+)?)/?$ https://trentonbranson.com/collections$1 [R=301,L]
+RewriteRule ^prints((?:/[a-z-]+)?)/?$ /collections$1 [R=301,L]
+
+# Serve the portfolio shell for known routes and keep normal 404s for missing pages and files.
+RewriteRule ^(?:about|contact|store|earth-reverence|award-winning-images|2041-foundation|behind-the-image(?:/passing-the-torch)?|collections(?:/(?:antarctica|baja-sur|film-school|flower-study|rock-and-sky))?)/?$ index.html [END]

@@ -28,13 +28,13 @@ let cleanUpEarthRotation;
 let cleanUpPage;
 
 function imagePath(path) {
-  return "assets/images/" + path;
+  return "/assets/images/" + path;
 }
 
 function collectionCards(slugs) {
   return slugs.map((slug) => {
     const { title, cover, coverAlt } = collections[slug];
-    return `<a class="collection-card" href="#/prints/${slug}">
+    return `<a class="collection-card" href="/collections/${slug}">
       <div class="card-image"><img src="${imagePath(cover)}" alt="${coverAlt}" loading="lazy"></div>
       <span class="card-caption"><span>${title}</span><span class="arrow arrow-up-right" aria-hidden="true"></span></span>
     </a>`;
@@ -65,7 +65,7 @@ function gallery(slug, sourceCollection = collections[slug]) {
     images: sourceCollection.shuffleImages ? shufflePhotos(visibleImages) : visibleImages,
   };
   activeCollection = collection;
-  const { href: parentHref, label: parentLabel } = collection.parent ?? { href: "#/prints", label: "All collections" };
+  const { href: parentHref, label: parentLabel } = collection.parent ?? { href: "/collections", label: "All collections" };
   const storyPhotoCount = collection.storyPhotoCount ?? 0;
   return `<section class="section shell">
     <div class="page-heading">
@@ -78,9 +78,9 @@ function gallery(slug, sourceCollection = collections[slug]) {
       ${collection.images.slice(storyPhotoCount).map((_, index) => galleryPhoto(collection, storyPhotoCount + index)).join("")}
     </div>
     <div class="gallery-footer">
-      ${isCollection ? '<p class="gallery-copyright">All photographs &copy; Trenton Branson. For image use and licensing, <a href="#/contact">contact Trent</a>.</p>' : ""}
-      ${collection.offerPrints === false ? "" : `<a class="button button-outline" href="#/contact?collection=${slug}">Inquire about a print <span class="arrow-up-right" aria-hidden="true"></span></a>`}
-      ${slug === "film-school" ? `<a class="text-link" href="#/award-winning-images">Award Winning Images <span class="arrow-up-right" aria-hidden="true"></span></a>` : ""}
+      ${isCollection ? '<p class="gallery-copyright">All photographs &copy; Trenton Branson. For image use and licensing, <a href="/contact">contact Trent</a>.</p>' : ""}
+      ${collection.offerPrints === false ? "" : `<a class="button button-outline" href="/contact?collection=${slug}">Inquire about a print <span class="arrow-up-right" aria-hidden="true"></span></a>`}
+      ${slug === "film-school" ? `<a class="text-link" href="/award-winning-images">Award Winning Images <span class="arrow-up-right" aria-hidden="true"></span></a>` : ""}
       <a class="text-link" href="${parentHref}">${parentLabel} <span class="arrow-up-right" aria-hidden="true"></span></a>
     </div>
   </section>`;
@@ -231,10 +231,10 @@ function behindTheImage() {
       <img class="story-image" src="${imagePath("antarctica-expedition.jpg")}" alt="Trenton Branson holding a camera above the Antarctic coastline" width="2000" height="1333">
       <div class="story-text">
         <h2>Antarctica</h2>
-        <p>Trenton has traveled to Antarctica on multiple expeditions with environmental advocates <a href="#/${passingTheTorchRoute}">Robert and Barney Swan</a>. His work with the 2041 Foundation brings photography, filmmaking, and environmental stewardship together.</p>
+        <p>Trenton has traveled to Antarctica on multiple expeditions with environmental advocates <a href="/${passingTheTorchRoute}">Robert and Barney Swan</a>. His work with the 2041 Foundation brings photography, filmmaking, and environmental stewardship together.</p>
         <div class="story-links">
-          <a class="text-link" href="#/${passingTheTorchRoute}">Passing the Torch <span class="arrow-up-right" aria-hidden="true"></span></a>
-          <a class="text-link" href="#/prints/antarctica">View the Antarctica gallery <span class="arrow-up-right" aria-hidden="true"></span></a>
+          <a class="text-link" href="/${passingTheTorchRoute}">Passing the Torch <span class="arrow-up-right" aria-hidden="true"></span></a>
+          <a class="text-link" href="/collections/antarctica">View the Antarctica gallery <span class="arrow-up-right" aria-hidden="true"></span></a>
         </div>
       </div>
     </article>
@@ -243,7 +243,7 @@ function behindTheImage() {
       <div class="story-text">
         <h2>Earth Reverence</h2>
         <p>A photographic essay about finding beauty in the places we already know.</p>
-        <a class="text-link" href="#/earth-reverence">Explore Earth Reverence <span class="arrow-up-right" aria-hidden="true"></span></a>
+        <a class="text-link" href="/earth-reverence">Explore Earth Reverence <span class="arrow-up-right" aria-hidden="true"></span></a>
       </div>
     </article>
   </section>`;
@@ -271,11 +271,11 @@ function about() {
       <div class="about-prose">
         <h2 id="about-expeditions-title">From the Sierra to Antarctica</h2>
         <p>Shaped by an upbringing between the rugged granite peaks of Northern California’s Sierra Nevada and the civic pulse of the Washington, D.C. suburbs, Trenton learned early how to bridge wild spaces and public spaces. That perspective has carried his camera to the farthest reaches of the globe.</p>
-        <p>Working alongside visionary nonprofits such as the Gesundheit Institute and the 2041 Foundation, he has contributed filmmaking, photography, and technical leadership in some of the world’s most challenging environments—including multiple expeditions to Antarctica with environmental advocates <a href="#/${passingTheTorchRoute}">Robert and Barney Swan</a>.</p>
+        <p>Working alongside visionary nonprofits such as the Gesundheit Institute and the 2041 Foundation, he has contributed filmmaking, photography, and technical leadership in some of the world’s most challenging environments—including multiple expeditions to Antarctica with environmental advocates <a href="/${passingTheTorchRoute}">Robert and Barney Swan</a>.</p>
         <p>His eye for compelling, resonant imagery has also earned national acclaim, highlighted by a first-place finish in the Congressional Art Competition and an exhibition featuring his work inside the U.S. Capitol.</p>
         <div class="about-prose-links">
-          <a class="text-link" href="#/award-winning-images">Award Winning Images <span class="arrow-up-right" aria-hidden="true"></span></a>
-          <a class="text-link" href="#/prints/antarctica">Explore the Antarctica gallery <span class="arrow-up-right" aria-hidden="true"></span></a>
+          <a class="text-link" href="/award-winning-images">Award Winning Images <span class="arrow-up-right" aria-hidden="true"></span></a>
+          <a class="text-link" href="/collections/antarctica">Explore the Antarctica gallery <span class="arrow-up-right" aria-hidden="true"></span></a>
         </div>
       </div>
       <figure class="about-field-photo">
@@ -325,7 +325,7 @@ function about() {
           <h2 id="about-next-title">Earth Reverence</h2>
         </div>
         <div class="about-next-links">
-          <a class="button" href="#/earth-reverence">Read Earth Reverence <span class="arrow-up-right" aria-hidden="true"></span></a>
+          <a class="button" href="/earth-reverence">Read Earth Reverence <span class="arrow-up-right" aria-hidden="true"></span></a>
         </div>
       </div>
     </section>
@@ -353,7 +353,7 @@ function store() {
     <div class="page-heading">
       <h1>Store</h1>
       <p>Browse the limited edition collections and get in touch about available prints.</p>
-      <a class="text-link" href="${site.shopUrl || "#/contact?print=1"}">${site.shopUrl ? "Visit the shop" : "Ask about print availability"} <span class="arrow-up-right" aria-hidden="true"></span></a>
+      <a class="text-link" href="${site.shopUrl || "/contact?print=1"}">${site.shopUrl ? "Visit the shop" : "Ask about print availability"} <span class="arrow-up-right" aria-hidden="true"></span></a>
     </div>
     <div class="collection-grid">${collectionCards(Object.keys(collections).filter((slug) => slug !== "antarctica"))}</div>
   </section>`;
@@ -438,7 +438,7 @@ function initializeContact(main, params) {
 const passingTheTorch = {
   title: "Passing the Torch",
   description: "Expedition photographs from Trenton Branson’s travels to Antarctica with Robert and Barney Swan and the 2041 Foundation.",
-  parent: { href: "#/behind-the-image", label: "Behind the Image" },
+  parent: { href: "/behind-the-image", label: "Behind the Image" },
   thumbnailWidths: [480, 960],
   thumbnailSizes: "(max-width: 840px) 45vw, 340px",
   offerPrints: false,
@@ -486,8 +486,7 @@ function passingTheTorchStory(collection) {
 const passingTheTorchPage = [passingTheTorch.title, () => gallery("passing-the-torch", passingTheTorch)];
 
 const pages = {
-  prints: ["Collections", collectionIndex],
-  "2041-foundation": passingTheTorchPage,
+  collections: ["Collections", collectionIndex],
   "behind-the-image": ["Behind the Image", behindTheImage],
   [passingTheTorchRoute]: passingTheTorchPage,
   "earth-reverence": ["Earth Reverence", earthReverence, initializeEarthReverence],
@@ -546,13 +545,31 @@ function initializeEarthRotation(figure) {
   };
 }
 
-function render({ moveFocus = false } = {}) {
-  const hash = location.hash;
-  if (hash && !hash.startsWith("#/")) return;
+function canonicalPath(path) {
+  path = "/" + path.replace(/^\/+|\/+$/g, "");
+  if (path === "/index.html") return "/";
+  if (path === "/2041-foundation") return "/" + passingTheTorchRoute;
+  return path.replace(/^\/prints(?=\/|$)/, "/collections");
+}
 
-  const [path, query] = hash.slice(2).split("?", 2);
-  const route = path.replace(/\/$/, "");
-  const params = new URLSearchParams(query);
+function forwardLegacyURL() {
+  if (!/^#\/(?![\\/])/.test(location.hash)) return false;
+  // Browsers keep fragments out of HTTP requests, so bookmark redirects happen here.
+  const destination = new URL(location.hash.slice(1), location.origin);
+  if (destination.origin !== location.origin) return false;
+  destination.pathname = canonicalPath(destination.pathname);
+  for (const [key, value] of new URLSearchParams(location.search)) {
+    if (!destination.searchParams.has(key)) destination.searchParams.append(key, value);
+  }
+  location.replace(destination.href);
+  return true;
+}
+
+function render() {
+  const path = canonicalPath(location.pathname);
+  if (path !== location.pathname) history.replaceState(history.state, "", path + location.search + location.hash);
+  const route = path.slice(1);
+  const params = new URLSearchParams(location.search);
   const [page, slug, extra] = route.split("/");
   cleanUpPage?.();
   cleanUpPage = undefined;
@@ -591,7 +608,7 @@ function render({ moveFocus = false } = {}) {
     main.querySelector("#featured-collections").innerHTML = collectionCards(["flower-study", "rock-and-sky", "antarctica"]);
     if (!cleanUpSeedPlate) cleanUpSeedPlate = initializeSeedPlate(main.querySelector(".seed-plate"));
     if (!cleanUpEarthRotation) cleanUpEarthRotation = initializeEarthRotation(main.querySelector(".home-reverence-figure"));
-  } else if (page === "prints" && slug && Object.hasOwn(collections, slug) && !extra) {
+  } else if (page === "collections" && slug && Object.hasOwn(collections, slug) && !extra) {
     title = collections[slug].title;
     main.innerHTML = gallery(slug);
   } else if (Object.hasOwn(pages, route)) {
@@ -601,7 +618,7 @@ function render({ moveFocus = false } = {}) {
     cleanUpPage = initialize?.(main, params);
   } else {
     title = "Page not found";
-    main.innerHTML = '<section class="section shell"><div class="page-heading"><h1>Page not found</h1><a class="text-link" href="#/">Return home <span class="arrow-up-right" aria-hidden="true"></span></a></div></section>';
+    main.innerHTML = '<section class="section shell"><div class="page-heading"><h1>Page not found</h1><a class="text-link" href="/">Return home <span class="arrow-up-right" aria-hidden="true"></span></a></div></section>';
   }
 
   for (const link of document.querySelectorAll("a[href]")) {
@@ -613,17 +630,16 @@ function render({ moveFocus = false } = {}) {
 
   if (activeCollection) observeMasonry(main.querySelector(".photo-grid"), activeCollection.images);
   document.title = route ? title + " | Trenton Branson" : "Trenton Branson | " + title;
+  const canonical = document.querySelector('link[rel="canonical"]') ?? document.createElement("link");
+  canonical.rel = "canonical";
+  canonical.href = new URL(path, "https://trentonbranson.com").href;
+  if (!canonical.isConnected) document.head.append(canonical);
   document.querySelectorAll(".primary-nav a, .footer-links a").forEach((link) => {
     const href = link.getAttribute("href");
-    if (href === "#/" + route) link.setAttribute("aria-current", "page");
-    else if (href === "#/prints" && page === "prints" && activeCollection) link.setAttribute("aria-current", "location");
+    if (href === path) link.setAttribute("aria-current", "page");
+    else if (href === "/collections" && page === "collections" && activeCollection) link.setAttribute("aria-current", "location");
     else link.removeAttribute("aria-current");
   });
-
-  if (moveFocus) {
-    window.scrollTo(0, 0);
-    main.focus({ preventScroll: true });
-  }
 }
 
 function photoLabel(collection, index) {
@@ -663,7 +679,7 @@ printsNav.addEventListener("focusout", (event) => {
   }
 });
 header.addEventListener("click", (event) => {
-  if (event.target.closest("a[href^='#/']")) {
+  if (event.target.closest("a[href^='/']")) {
     setMenu(false);
     setSubmenu(false);
   }
@@ -729,8 +745,8 @@ document.querySelectorAll(".newsletter-form").forEach((form) => {
 const footerOrbit = document.querySelector(".footer-orbit");
 observeOrbit(footerOrbit);
 
-window.addEventListener("hashchange", () => render({ moveFocus: true }));
+window.addEventListener("hashchange", forwardLegacyURL);
 window.addEventListener("pageshow", (event) => {
   if (event.persisted && activeCollection?.shuffleImages) render();
 });
-render();
+if (!forwardLegacyURL()) render();
