@@ -71,6 +71,7 @@ const collections = {
       { path: "antarctica/2022-112717.webp", year: 2022, width: 1500, height: 1000, alt: "A pointed blue ice spire rises between rounded banks of snow beneath golden clouds" },
       { path: "antarctica/2022-104959.webp", year: 2022, width: 1500, height: 1000, alt: "Two penguins touch orange beaks as snow falls around them" },
       { path: "antarctica/2022-065656.webp", year: 2022, width: 1500, height: 1000, alt: "Steep, snow-covered peaks rise over floating ice beneath a band of golden light" },
+      { path: "antarctica/penguin-call.webp", width: 2000, height: 1333, alt: "A penguin calls from a rocky shore beside blue icebergs and snow-covered mountains" },
     ],
   },
   "film-school": {
