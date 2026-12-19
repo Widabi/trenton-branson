@@ -174,6 +174,31 @@ function initializeHero(hero) {
   return () => window.clearInterval(interval);
 }
 
+function initializeQuoteParallax(section) {
+  const listeners = new AbortController();
+  let frame;
+
+  function update() {
+    frame = undefined;
+    const { top, height } = section.getBoundingClientRect();
+    const viewport = window.innerHeight;
+    const progress = (viewport - 2 * top - height) / (viewport + height);
+    section.style.setProperty("--quote-parallax", `${Math.max(-1, Math.min(1, progress)) * 15}%`);
+  }
+
+  function scheduleUpdate() {
+    frame ??= window.requestAnimationFrame(update);
+  }
+
+  window.addEventListener("scroll", scheduleUpdate, { passive: true, signal: listeners.signal });
+  window.addEventListener("resize", scheduleUpdate, { signal: listeners.signal });
+  scheduleUpdate();
+  return () => {
+    listeners.abort();
+    if (frame !== undefined) window.cancelAnimationFrame(frame);
+  };
+}
+
 function renderHeroTiles(hero, preview) {
   const tiles = Array.from(hero.querySelectorAll(".hero-slide"), (slide, index) => {
     const image = slide.querySelector("img");
@@ -255,6 +280,7 @@ function about() {
       </div>
       <figure class="about-field-photo">
         <img src="${imagePath("antarctica-expedition.jpg")}" alt="Trenton Branson standing with his camera above the snowy Antarctic coast" width="2000" height="1333" loading="lazy" decoding="async">
+        <img src="${imagePath("antarctica-iceberg.jpg")}" alt="Trenton Branson holding a telephoto camera in an inflatable boat beside an iceberg in falling snow" width="1600" height="1200" loading="lazy" decoding="async">
       </figure>
     </section>
 
@@ -266,8 +292,18 @@ function about() {
           <p>That same ethic anchors his work closer to home. A passionate champion of local culture &amp; community, he actively invests in his hometown regional arts—supporting independent artists and helping bring landmark initiatives to life, including the area’s first Native American Film Festival.</p>
         </div>
         <figure class="about-field-photo">
-          <img src="${imagePath("antarctica-iceberg.jpg")}" alt="Trenton Branson holding a telephoto camera in an inflatable boat beside an iceberg in falling snow" width="1600" height="1200" loading="lazy" decoding="async">
+          <img class="about-community-photo" src="${imagePath("about-golden-gate.jpg")}" alt="A photographer beside a tripod overlooking the Golden Gate Bridge at dusk" width="1200" height="1600" loading="lazy" decoding="async">
         </figure>
+        <svg class="sr-only" aria-hidden="true">
+          <defs>
+            <filter id="about-community-white-balance" color-interpolation-filters="sRGB">
+              <feComponentTransfer>
+                <feFuncR type="linear" slope="0.99" />
+                <feFuncB type="linear" slope="1.02" />
+              </feComponentTransfer>
+            </filter>
+          </defs>
+        </svg>
       </div>
     </section>
 
@@ -546,6 +582,12 @@ function render({ moveFocus = false } = {}) {
         cleanUpPage = initializeHero(hero);
       }
     }
+    const stopHero = cleanUpPage;
+    const stopParallax = initializeQuoteParallax(main.querySelector(".home-quote"));
+    cleanUpPage = () => {
+      stopHero?.();
+      stopParallax();
+    };
     main.querySelector("#featured-collections").innerHTML = collectionCards(["flower-study", "rock-and-sky", "antarctica"]);
     if (!cleanUpSeedPlate) cleanUpSeedPlate = initializeSeedPlate(main.querySelector(".seed-plate"));
     if (!cleanUpEarthRotation) cleanUpEarthRotation = initializeEarthRotation(main.querySelector(".home-reverence-figure"));

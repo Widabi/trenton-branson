@@ -60,6 +60,7 @@
 .earth-closing { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
 .earth-closing h2 { margin-bottom: clamp(18px, 2.3vw, 32px); }
 .earth-closing-photo { justify-self: end; width: min(100%, 27rem); height: auto; }
+.earth-panorama { width: 100%; height: auto; }
 
 .earth-gallery { background: var(--forest); }
 .earth-gallery-heading { margin-bottom: 28px; }

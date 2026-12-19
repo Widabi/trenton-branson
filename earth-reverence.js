@@ -148,6 +148,7 @@ function earthReverence() {
       </div>
       <img class="earth-closing-photo" src="${imagePath("antarctica/thumb-165238-480.webp")}" srcset="${imagePath("antarctica/thumb-165238-480.webp")} 480w, ${imagePath("antarctica/thumb-165238-960.webp")} 960w" sizes="(max-width: 720px) 90vw, (max-width: 1380px) 35vw, 432px" alt="A mushroom-shaped blue iceberg floats in dark Antarctic water" width="1668" height="2500" loading="lazy" decoding="async">
     </section>
+    <img class="earth-panorama" src="${imagePath("donner-lake-panorama.webp")}" alt="A winding road crosses snowy Sierra ridges above Donner Lake at dusk" width="2000" height="420" loading="lazy" decoding="async">
   </article>`;
 }
 

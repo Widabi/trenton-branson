@@ -183,6 +183,7 @@ const collections = {
       { path: "flower-study/ny-visit-sprin-21-08587.jpg", width: 760, height: 506 },
       { path: "flower-study/ny-visit-sprin-21-08648.jpg", width: 467, height: 700 },
       { path: "flower-study/cross-country-trip-19-03372.jpg", width: 760, height: 506 },
+      { path: "flower-study/swallowtail.webp", width: 2000, height: 1333, alt: "A yellow and black butterfly feeds on purple flowers" },
     ],
   },
 };

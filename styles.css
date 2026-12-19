@@ -43,6 +43,14 @@
   --sans: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
 }
 
+@font-face {
+  font-family: "Bonheur Royale";
+  src: url("assets/fonts/bonheur-royale.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: var(--header-height); }
 body { margin: 0; background: var(--background); color: var(--ink); font: 16px/1.55 var(--sans); }
@@ -525,23 +533,59 @@ main:focus { outline: none; }
 }
 
 .home-about {
+  --ice-reveal: clamp(225px, 23vw, 340px);
   position: relative;
   isolation: isolate;
-  display: grid;
-  align-items: center;
-  min-height: clamp(330px, 32vw, 480px);
+  padding-bottom: var(--ice-reveal);
   background: #142631;
   color: #fff;
 }
 .home-about img, .home-about::after { position: absolute; inset: 0; width: 100%; height: 100%; }
-.home-about img { z-index: -2; object-fit: cover; object-position: 34% center; }
+.home-about img { z-index: -2; object-fit: cover; object-position: 34% 52%; }
 .home-about::after {
   z-index: -1;
   content: "";
-  background: linear-gradient(90deg, rgb(8 17 24 / .94), rgb(8 17 24 / .80) max(43%, 38rem), transparent max(86%, 44rem));
+  background: linear-gradient(
+    to bottom,
+    var(--black),
+    rgb(9 17 23 / .86) calc(100% - var(--ice-reveal)),
+    transparent calc(100% - var(--ice-reveal) * .4)
+  );
 }
-.home-about .shell { padding-block: clamp(44px, 6vw, 84px); }
+.home-about .shell { padding-block: clamp(42px, 5vw, 76px) 28px; }
+.home-about h2 { color: var(--gold-hover); font-size: clamp(2.25rem, 4vw, 4rem); }
 .home-about p { max-width: 49ch; margin: 16px 0 24px; color: #f1f4f5; }
+.home-quote {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: clamp(390px, 62vw, 640px);
+  padding: 48px var(--gutter);
+  overflow: hidden;
+  background: #595959;
+  color: var(--black);
+  text-align: center;
+}
+.home-quote-image {
+  position: absolute;
+  z-index: -1;
+  inset: -24% 0;
+  width: 100%;
+  height: 148%;
+  object-fit: cover;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-quote-image { transform: translateY(var(--quote-parallax, 0%)); }
+}
+.home-quote-card {
+  width: min(100%, 43rem);
+  padding: clamp(22px, 4vw, 48px);
+  background: rgb(255 255 255 / .6);
+}
+.home-quote-card blockquote { margin: 0; font: 400 clamp(2.25rem, 4.75vw, 4.25rem)/1.05 "Bonheur Royale", "Brush Script MT", cursive; }
+.home-quote-card figcaption { margin-top: 12px; font-weight: 600; }
+.home-quote-card a { text-underline-offset: .2em; }
 
 .page-heading { margin-bottom: clamp(30px, 5vw, 60px); }
 .page-heading .eyebrow, .breadcrumb { display: inline-block; margin-bottom: 15px; color: var(--muted); }
@@ -625,8 +669,9 @@ body:has(.photo-grid[data-gallery="film-school"]) { --photo-frame-color: #000; }
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   grid-template-areas: "photo prose";
 }
-.about-field-photo { grid-area: photo; width: 100%; }
+.about-field-photo { grid-area: photo; display: grid; gap: 10px; width: 100%; }
 .about-field-photo img { width: 100%; height: auto; box-shadow: 0 0 0 1px #cec5b2; }
+.about-field-photo .about-community-photo { width: 80%; justify-self: center; filter: url(#about-community-white-balance); }
 .about-close {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -900,7 +945,6 @@ body:has(:is(.lightbox, .newsletter-dialog)[open]) { overflow: hidden; }
   .hero h1 { font-size: clamp(3.1rem, 10.7vw, 4.8rem); }
   .hero { min-height: clamp(435px, 67svh, 570px); }
   .hero-slide::after { background: linear-gradient(0deg, rgb(0 0 0 / .74), transparent 72%); }
-  .home-about::after { background: linear-gradient(90deg, rgb(8 17 24 / .94), rgb(8 17 24 / .78)); }
   .collection-grid { grid-template-columns: 1fr; }
   .gallery-story-pair { grid-template-columns: 1fr; gap: 22px; }
   .collection-photo-grid { --masonry-columns: 1; row-gap: 50px; }
