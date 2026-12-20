@@ -1,5 +1,12 @@
 RewriteEngine On
 
+# All page routes share this file. Fetch its current asset URLs on each visit.
+<IfModule mod_headers.c>
+  <Files "index.html">
+    Header set Cache-Control "no-store"
+  </Files>
+</IfModule>
+
 # Keep old collection URLs working across the HTTPS proxy and in local previews.
 RewriteCond %{HTTP_HOST} ^(?:www\.)?trentonbranson\.com$ [NC]
 RewriteRule ^prints((?:/[a-z-]+)?)/?$ https://trentonbranson.com/collections$1 [R=301,L]

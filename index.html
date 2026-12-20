@@ -7,6 +7,31 @@
   <meta name="description" content="Fine art photography, limited edition print collections, and stories from Trenton Branson.">
   <title>Trenton Branson | Fine Art Photography</title>
   <link rel="icon" href="/assets/trenton-branson-favicon.svg?build=a91d60171931" type="image/svg+xml">
+  <!-- Keep the portrait in the layout even with the old .home-about img background rule. -->
+  <style>
+    .home-about .shell {
+      display: grid;
+      align-items: center;
+      gap: clamp(32px, 5vw, 76px);
+    }
+    @media (min-width: 761px) {
+      .home-about .shell { grid-template-columns: 1.1fr .9fr; }
+    }
+    .home-about img.home-about-photo {
+      position: static;
+      z-index: auto;
+      width: min(100%, 500px);
+      height: auto;
+    }
+    .home-about-photo {
+      min-width: 0;
+      justify-self: center;
+      border-radius: 18px;
+      outline: 1px solid var(--gold);
+      outline-offset: 10px;
+      box-shadow: 0 20px 44px rgb(0 0 0 / .44), 0 4px 12px rgb(0 0 0 / .24);
+    }
+  </style>
   <link rel="stylesheet" href="/styles.css?build=25195a565b08d670">
   <link rel="stylesheet" href="/earth-reverence.css?build=7f597611de82">
   <script src="/collections.js?build=e104bd3dc15c" defer></script>
