@@ -79,7 +79,7 @@ function gallery(slug, sourceCollection = collections[slug]) {
     </div>
     <div class="gallery-footer">
       ${isCollection ? '<p class="gallery-copyright">All photographs &copy; Trenton Branson. For image use and licensing, <a href="/contact">contact Trent</a>.</p>' : ""}
-      ${collection.offerPrints === false ? "" : `<a class="button button-outline" href="/contact?collection=${slug}">Inquire about a print <span class="arrow-up-right" aria-hidden="true"></span></a>`}
+      ${isCollection ? `<a class="button button-outline" href="/contact?collection=${slug}">Inquire about a print <span class="arrow-up-right" aria-hidden="true"></span></a>` : ""}
       ${slug === "film-school" ? `<a class="text-link" href="/award-winning-images">Award Winning Images <span class="arrow-up-right" aria-hidden="true"></span></a>` : ""}
       <a class="text-link" href="${parentHref}">${parentLabel} <span class="arrow-up-right" aria-hidden="true"></span></a>
     </div>
@@ -441,7 +441,6 @@ const passingTheTorch = {
   parent: { href: "/behind-the-image", label: "Behind the Image" },
   thumbnailWidths: [480, 960],
   thumbnailSizes: "(max-width: 840px) 45vw, 340px",
-  offerPrints: false,
   images: [
     { path: "antarctica/151645.webp", width: 2500, height: 1668, alt: "An expeditioner sits in an inflatable boat beside a sculpted iceberg" },
     { path: "antarctica/054211.webp", width: 2500, height: 1667, alt: "Robert Swan in an orange expedition jacket with snowy Antarctic peaks behind him" },
